@@ -83,8 +83,4 @@ Checked December 2026.
 
 ## What we could not confirm
 
-These parts of the simulation are drawn without a firm measurement, and the cards say so:
-
-- Flicker fusion in horses and goats.
-- Cone peaks in the housefly, pit viper, chameleon, goat (long-wave cone), dragonfly, bat and mantis shrimp; their spectrum bars show a range only.
-- The robin's magnetic pattern: no one knows whether, or how, a robin "sees" it.
+Some parts have no firm measurement yet, so we leave them as gaps instead of guessing: how fast horses and goats see flicker; the exact colour peaks of seven animals; and what a robin's magnetic sense might look like.
