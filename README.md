@@ -39,6 +39,8 @@ Some views show moving light patterns (migraine aura, bat). The aura moves slowl
 
 The concept, the views, the story directions explored and the design principles: [docs/project-brief.md](docs/project-brief.md)
 
+Where every figure on the information cards comes from: [docs/sources.md](docs/sources.md)
+
 ## References
 
 - Thomas Nagel, "What Is It Like to Be a Bat?" (1974)

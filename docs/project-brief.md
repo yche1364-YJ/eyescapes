@@ -76,7 +76,7 @@ Each card shows, in order: name, description, four figures (field of view, acuit
 
 ### 4.6 About accuracy
 
-Every view in Eyescapes is a simulation: our closest imagining, not a record of what any animal or person actually sees. Real perception differs from one individual to another, even within the same species or the same eye condition. The figures on each card are approximate.
+Every view in Eyescapes is a simulation: our closest imagining, not a record of what any animal or person actually sees. Real perception differs from one individual to another, even within the same species or the same eye condition. The figures on each card are approximate. The source of each figure is listed in [sources.md](sources.md).
 
 Eyescapes is not meant to be a scientific encyclopedia. It is meant to offer more ways of looking, so that the distance between one eye and another becomes something you can feel. It is not medical information; anyone concerned about their own eyes should see an eye care professional.
 
