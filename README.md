@@ -35,6 +35,12 @@ It is a single `index.html` (Three.js r128 and MediaPipe Face Landmarker from CD
 
 Some views show moving light patterns (migraine aura, bat). The aura moves slowly, and the piece respects the system "reduce motion" setting.
 
+## Credits
+
+**Eyescapes is an original work by Ying-Ju Chen ([yche1364-YJ](https://github.com/yche1364-YJ)).** The idea, the concept ("What you see is only your version of the world"), the story, the seaside overlook and viewing scope, the visual direction and every design decision are hers.
+
+Ying-Ju developed the piece with Claude (Anthropic) as an AI assistant for coding, research and fact-checking.
+
 ## Project brief
 
 The concept, the views, the story directions explored and the design principles: [docs/project-brief.md](docs/project-brief.md)
