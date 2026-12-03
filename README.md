@@ -21,7 +21,7 @@ Every view also says what the screen *cannot* show. A screen can only take colou
 - **Human eyes (15):** baseline, red-blind, macular degeneration, blue-blind, total colour blindness, cataract, glaucoma, diabetic retinopathy, hemianopia, floaters, astigmatism, short-sighted, long-sightedness with age, migraine aura, newborn
 - **Animals (15):** cat, dog, horse, eagle, honeybee, housefly, pit viper, chameleon, owl, goat, dragonfly, jumping spider, bat, mantis shrimp, robin
 
-All values are approximate. The simulations are the closest we can imagine, not what these eyes actually see.
+Every view is a simulation, the closest we can imagine, not what these eyes actually see. Real perception differs from one individual to another, and the figures on each card are approximate. Eyescapes is not a scientific encyclopedia; it offers more ways of looking.
 
 ## Run it
 
@@ -37,7 +37,7 @@ Some views show moving light patterns (migraine aura, bat). The aura moves slowl
 
 ## Project brief
 
-The original project brief (in Traditional Chinese), kept as it was written: [docs/eyescapes-story-brief.md](docs/eyescapes-story-brief.md)
+The concept, the views, the story directions explored and the design principles: [docs/project-brief.md](docs/project-brief.md)
 
 ## References
 
