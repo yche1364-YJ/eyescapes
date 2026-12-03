@@ -35,6 +35,10 @@ It is a single `index.html` (Three.js r128 and MediaPipe Face Landmarker from CD
 
 Some views show moving light patterns (migraine aura, bat). The aura moves slowly, and the piece respects the system "reduce motion" setting.
 
+## Project brief
+
+The original project brief (in Traditional Chinese), kept as it was written: [docs/eyescapes-story-brief.md](docs/eyescapes-story-brief.md)
+
 ## References
 
 - Thomas Nagel, "What Is It Like to Be a Bat?" (1974)
