@@ -899,7 +899,7 @@ void main(){
   float inner=smoothstep(0.,.04,r-dd)*smoothstep(.22,.1,r-dd)*arc*(1.-t);
   vec3 b=sampleAnimal(loc,va,L0+4.);col=mix(col,b*.7,inner*.8);col=mix(col,sh*fk*1.4,ln);}
  if(fx(13.)){float ph=fract(uTime/(1.6+1.6*uCalm)),e;
-  if(uDepthOK>.5){e=.08*exp(-z/30.);for(int k=0;k<2;k++){float pk=ph+float(k);e+=exp(-pow((z-pk*70.)/2.6,2.))*(1.-pk*.5);}e*=step(z,200.);}
+  if(uDepthOK>.5){e=.3*exp(-z/25.)+.08*exp(-z/120.);for(int k=0;k<2;k++){float pk=ph+float(k);e+=exp(-pow((z-pk*40.)/2.4,2.))*(1.-pk*.5);}e*=step(z,220.);}
   else{float edge=clamp(length(vec2(dFdx(lumS),dFdy(lumS)))*12.,0.,1.);e=edge*(exp(-pow((dd-ph*2.2)/.12,2.))+.35*exp(-pow((dd-(ph+1.)*2.2)/.2,2.))+.08);}
   col=vec3(.02,.03,.06)+e*vec3(.5,.78,1.)*(.35+.9*lumS);}
  if(fx(17.)){vec3 h=rgb2hsv(col);h.x=floor(h.x*12.+.5)/12.;h.y=min(1.,h.y*1.8);col=hsv2rgb(h);
