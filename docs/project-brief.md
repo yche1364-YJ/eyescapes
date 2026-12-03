@@ -4,6 +4,32 @@
 
 ---
 
+## From the original pitch
+
+Eyescapes started as a pitch by Ying-Ju Chen on 16 October 2025 for ASU's *Designing Extended-Reality (XR) Experiences* course. These slides show where the current version came from.
+
+![Title slide](pitch/01-title.jpg)
+
+**XR interaction.** Swipe with a virtual hand to change the animal, and the crystal filter shifts to its vision. The crystal became today's pupil lens.
+
+![XR interaction](pitch/02-xr-interaction.jpg)
+
+**Web XR.** On a computer, scroll with the mouse wheel and click an animal to switch.
+
+![Web XR](pitch/03-web-xr.jpg)
+
+**Visual planning.** Each animal gets its own filter: slow motion and ultraviolet for the fly; no red or green and a wide view for the cat; a very wide field and zoom-level detail for the bird. (The figures were later checked against research; see [sources.md](sources.md).)
+
+![Visual planning](pitch/04-visual-planning.jpg)
+
+**Sound.** Choosing an animal plays its background sound.
+
+![Sound effect](pitch/05-sound.jpg)
+
+Icons in the slides are from [Flaticon](https://www.flaticon.com/).
+
+---
+
 ## 1. In one sentence
 
 Eyescapes is an interactive web piece. Through a lens shaped like a pupil, viewers see the same world through the eyes of different animals and different eye conditions. Its message: **what we see is never the whole of the world.**

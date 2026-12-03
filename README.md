@@ -37,9 +37,19 @@ Some views show moving light patterns (migraine aura, bat). The aura moves slowl
 
 ## Credits
 
-**Eyescapes is an original work by Ying-Ju Chen ([yche1364-YJ](https://github.com/yche1364-YJ)).** The idea, the concept ("What you see is only your version of the world"), the story, the seaside overlook and viewing scope, the visual direction and every design decision are hers.
+Eyescapes is a project by Ying-Ju Chen. It began as a pitch in ASU's *Designing Extended-Reality (XR) Experiences* course in October 2025, and the concept, story and design are hers. Claude (Anthropic) helped with coding, research and fact-checking along the way.
 
-Ying-Ju developed the piece with Claude (Anthropic) as an AI assistant for coding, research and fact-checking.
+## Origin
+
+The first pitch already had the core of the piece: a crystal lens that shows the world through another animal's eyes.
+
+![Original pitch title slide: Eyescape, Seeing the World Through Animals' Eyes, Ying-Ju Chen, Oct 16 2025](docs/pitch/01-title.jpg)
+
+![Original pitch: swipe with a virtual hand to change the animal, and the crystal filter shifts to its vision](docs/pitch/02-xr-interaction.jpg)
+
+![Original pitch: visual planning for the fly, cat and bird filters](docs/pitch/04-visual-planning.jpg)
+
+More of the pitch is in the [project brief](docs/project-brief.md#from-the-original-pitch). Icons in the pitch slides are from [Flaticon](https://www.flaticon.com/).
 
 ## Project brief
 
