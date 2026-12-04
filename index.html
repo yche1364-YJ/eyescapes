@@ -142,21 +142,28 @@ body.overlook .brand,body.overlook .card,body.overlook .dock,body.overlook .srin
 .ichoice.is-rec b{color:var(--accent)}
 .ichoice:focus-visible,.scopeMark:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .toast{pointer-events:none}
+.chint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(620px,calc(100% - 48px));text-align:center;font:600 18px/1.6 var(--body);letter-spacing:.01em;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.55),0 1px 5px rgba(0,0,0,.6),0 2px 26px rgba(0,0,0,.55);pointer-events:none;z-index:4;opacity:0;transition:opacity .8s ease}
+.chint.on{opacity:1}
+@media (max-width:760px){.chint{font-size:15px}}
 .scopeMark{position:fixed;left:0;top:0;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:0;background:transparent;cursor:pointer;z-index:4;padding:0}
 
 /* The scope's outer ring, drawn around the lens. Drag along it to turn; the pointer is handled on the canvas. */
 .sring{--ri:200px;--band:34px;position:fixed;left:0;top:0;width:calc((var(--ri) + var(--band))*2);height:calc((var(--ri) + var(--band))*2);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:1;outline:none}
 .sring:focus-visible .sring-band{box-shadow:0 0 0 2px var(--accent)}
-.sring-band{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 1.1deg,rgba(255,255,255,.03) 1.1deg 3.2deg),radial-gradient(circle,rgba(24,29,40,.9) 0 60%,rgba(44,52,68,.92) 100%);-webkit-mask:radial-gradient(circle,transparent 0 calc(var(--ri) - .5px),#000 var(--ri));mask:radial-gradient(circle,transparent 0 calc(var(--ri) - .5px),#000 var(--ri));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sring-band{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 1deg,rgba(255,255,255,0) 1deg 3deg),radial-gradient(circle,rgba(20,24,33,.92) 0 60%,rgba(38,45,60,.94) 100%);-webkit-mask:radial-gradient(circle,transparent 0 calc(var(--ri) - .5px),#000 var(--ri));mask:radial-gradient(circle,transparent 0 calc(var(--ri) - .5px),#000 var(--ri));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .sring.drag .sring-band{transition:none}
 .sring-edge{position:absolute;inset:0;border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
-.tk{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;transform:rotate(var(--a)) translateY(calc((var(--ri) + var(--band)/2) * -1));box-shadow:0 0 0 1.5px rgba(10,12,17,.85)}
+.sring{--ic:24px}
+.tk{position:absolute;left:50%;top:50%;width:var(--ic);height:var(--ic);margin:calc(var(--ic) / -2);transform:rotate(var(--a)) translateY(calc((var(--ri) + var(--band)/2) * -1));color:rgba(236,239,246,.8);pointer-events:none}
+.tk svg{display:block;width:100%;height:100%;transform:rotate(calc(-1 * (var(--a) + var(--ring, 0deg))));transition:transform .4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.sring.drag .tk svg{transition:none}
+.tk.cur{color:var(--accent)}
 .sring-notch{position:absolute;left:50%;top:-11px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid var(--accent);transform:translateX(-50%);filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
 .sring-lbl{position:absolute;left:50%;bottom:calc(var(--band)/2);transform:translate(-50%,50%);padding:5px 12px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--fg)}
 .sring-lbl small{opacity:.6;margin-left:8px;letter-spacing:.08em}
 @media (max-width:760px){
   .sring{--band:24px}
-  .tk{width:8px;height:8px;margin:-4px}
+  .sring{--ic:17px}
   .sring-lbl{font-size:9.5px;padding:4px 10px}
   .sring-lbl small{display:none}
   .ichoice{min-width:140px;padding:11px 16px}
@@ -184,6 +191,64 @@ body.overlook .brand,body.overlook .card,body.overlook .dock,body.overlook .srin
   body.has-hud .brand .tag{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* The information card opens on request, in the centre, over the lens */
+.card{top:50%;left:50%;right:auto;bottom:auto;width:min(360px,calc(100% - 32px));max-height:min(80vh,660px);overflow-y:auto;background:var(--glass-strong);transform:translate(-50%,-48%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s .25s;z-index:6;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.card.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);transition:opacity .25s ease,transform .25s ease}
+.cclose{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font:400 20px/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0}
+.cclose:hover{background:rgba(255,255,255,.1)}
+.cclose:focus-visible,.sring-lbl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sring-lbl{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--fg);font-family:var(--mono)}
+.sring-lbl:hover{border-color:rgba(241,181,76,.6)}
+.sring-lbl .ib{font:italic 600 11px/1 var(--display);width:16px;height:16px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-style:italic;opacity:.85}
+.sring-lbl[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){
+  .card{top:50%;bottom:auto;left:50%;right:auto;width:min(360px,calc(100% - 32px));padding:18px 18px 16px;gap:12px;max-height:75vh;overflow-y:auto}
+  .card p,.card .note,.card .eyebrow{display:block}
+  .card h2{font-size:28px}
+  .card h2 small{display:block;margin:6px 0 0}
+  .card .gap p{font-size:13px}
+  .stats{grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.card,.card.open{transition:none}}
+.dock .sring-lbl{position:static;transform:none;bottom:auto;left:auto;margin:2px 0}
+.dock .hint{display:none!important}
+
+/* Wheel picker (from the Eyescapes UI canvas): name above, a borderless drum of colour circles, group switch below */
+.dock{display:none!important}
+body.overlook .picker{display:none!important}
+.picker{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(760px,calc(100% - 20px));z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;--tsh:0 1px 8px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)}
+.pname{height:40px;display:flex;align-items:center;justify-content:center;gap:9px;text-shadow:var(--tsh)}
+.pn{font-family:var(--display);font-style:italic;font-weight:500;font-size:25px;line-height:1;color:var(--fg)}
+.pz{font-size:12.5px;color:#d6d9e3}
+.pmore{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:6px 4px;border:0;background:transparent;color:var(--fg);font:500 11.5px/1 var(--body);letter-spacing:.04em;text-shadow:inherit;cursor:pointer}
+.pmore i{font:italic 600 10.5px/1 var(--display);width:15px;height:15px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.pmore:hover,.pmore[aria-expanded="true"]{color:var(--accent)}
+.pmore:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.pwheel{position:relative;width:100%;height:84px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pwheel.drag{cursor:grabbing}
+.pband{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid var(--accent);box-sizing:border-box;box-shadow:0 0 14px rgba(241,181,76,.25);pointer-events:none}
+.ptrack{position:absolute;inset:0;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.pitem{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 3px 8px rgba(0,0,0,.45);will-change:transform,opacity}
+.pitem:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ptabs{display:flex;align-items:center;gap:28px}
+.ptabs .tab{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font:600 13px/1 var(--body);letter-spacing:.02em;padding:9px 0;border:0;border-radius:0;background:transparent;color:rgba(238,240,246,.72);text-shadow:var(--tsh);cursor:pointer}
+.ptabs .tab[aria-selected="true"]{color:var(--accent);background:transparent}
+.pdot{width:6px;height:6px;border-radius:50%;border:1px solid rgba(238,240,246,.55);box-sizing:border-box}
+.ptabs .tab[aria-selected="true"] .pdot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--accent)}
+.ptabs .tab:hover{color:var(--fg)}
+.ptabs .tab[aria-selected="true"]:hover{color:var(--accent)}
+.ptabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (max-width:760px){
+  .picker{width:calc(100% - 12px);bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .pname{height:34px}
+  .pn{font-size:21px}
+  .pwheel{height:70px}
+  .pitem{width:40px;height:40px;margin:-20px}
+  .pband{width:56px;height:56px}
+  .ptabs{gap:24px}
+  .ptabs .tab{padding:11px 0}
+}
 </style>
 </head>
 <body class="overlook">
@@ -203,7 +268,8 @@ body.overlook .brand,body.overlook .card,body.overlook .dock,body.overlook .srin
   </div>
 </header>
 
-<aside class="card panel" id="card" aria-live="polite">
+<aside class="card panel" id="card" aria-live="polite" aria-label="About this view">
+  <button class="cclose" id="cardClose" type="button" aria-label="Close">×</button>
   <div class="eyebrow">Now seeing as</div>
   <h2 id="cName">Human<small id="cZh">人類</small></h2>
   <p id="cBlurb"></p>
@@ -255,16 +321,25 @@ body.overlook .brand,body.overlook .card,body.overlook .dock,body.overlook .srin
 </section>
 <button class="scopeMark" id="scopeMark" type="button" aria-label="Look through the scope"></button>
 
+<div class="chint" id="chint" aria-live="polite"></div>
+
 <div class="sring" id="sring" role="slider" tabindex="0" aria-label="Scope ring. Turn it to change whose eyes you see through." aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" hidden>
   <div class="sring-band" id="dialRing"></div>
   <div class="sring-edge"></div>
   <div class="sring-notch"></div>
-  <div class="sring-lbl"><span id="dialLbl">Human</span><small>Turn the ring</small></div>
 </div>
+
+<section class="picker" id="picker" aria-label="Choose whose eyes to see through">
+  <div class="pname"><span class="pn" id="dialLbl">Human</span><span class="pz" id="pZh">人類</span><button class="pmore" id="infoBtn" type="button" aria-controls="card" aria-expanded="false">More <i aria-hidden="true">i</i></button></div>
+  <div class="pwheel" id="pWheel">
+    <div class="pband" aria-hidden="true"></div>
+    <div class="ptrack" id="pTrack"></div>
+  </div>
+  <div class="ptabs" role="tablist" aria-label="Category"><button class="tab" role="tab" id="tab1" data-g="1" aria-selected="true"><span class="pdot" aria-hidden="true"></span>Human eyes</button><button class="tab" role="tab" id="tab0" data-g="0" aria-selected="false"><span class="pdot" aria-hidden="true"></span>Animals</button></div>
+</section>
 
 <nav class="dock">
   <div class="hint" id="hint">Drag to look around · Turn the lens ring to switch eyes</div>
-  <div class="tabs panel" role="tablist" aria-label="Category"><button class="tab" role="tab" id="tab1" data-g="1" aria-selected="true">Human eyes</button><button class="tab" role="tab" id="tab0" data-g="0" aria-selected="false">Animals</button></div>
   <div class="strip panel" id="strip" role="toolbar" aria-label="Choose whose eyes to see through"></div>
 </nav>
 
@@ -281,7 +356,7 @@ const GRAY=[.299,.587,.114,.299,.587,.114,.299,.587,.114];
 const base={wide:0,hfov:90,vfov:60,lod:0,mat:I,sat:1,bright:1,con:1,tint:[1,1,1],mosaic:0,cell:10,scot:0,heat:0,set:'normal',ts:1,sharp:0,vig:.22,fx:0,lock:0};
 const MODES=[
  {id:'human',name:'Human',zh:'人類',grp:1,sw:'conic-gradient(#ff3b3b,#ffd23a,#36d16b,#2fb4ff,#7a4bff,#ff3b3b)',
-  blurb:'The baseline. Three cone types, a sharp central fovea, and a world that refreshes about 60 times a second.',
+  blurb:'The baseline. Three cone types, a sharp central fovea, and flicker that blurs into steady light somewhere between 50 and 90 times a second.',
   fov:'~200°',acu:'20/20',col:'Trichromat',time:'~50–90 Hz',range:[400,700],peaks:[420,534,564],p:{}},
  {id:'cat',name:'Cat',zh:'貓',grp:0,sw:'conic-gradient(#e9d77a,#8f8a7a,#6f86c9,#e9d77a)',
   blurb:'Built for dusk. Reds and greens fold into muted yellows and greys, edges soften, and the view stretches wide.',
@@ -935,7 +1010,12 @@ const P1=new THREE.Vector3(0,eyeY,0),SCOPE_EYE=new THREE.Vector3(0,DECK+.15+1.42
 const tmpCam=new THREE.PerspectiveCamera();tmpCam.rotation.order='YXZ';
 const mark=document.getElementById('scopeMark');
 function computeIntroPose(){const portrait=W<Hh;IP.p0.set(0,eyeY+.1,portrait?2.2:2.4);IP.pitch=portrait?.36:.23;IP.yaw=0;}
-function homeY(){return mobile?.6:.56;}
+function ringBox(){if(innerWidth<=760){const ri=Math.min(innerWidth,innerHeight)*.37+6;return{x:innerWidth/2,y:innerHeight*.4,ri,band:24};}
+ const band=34,L=16,R=innerWidth-16,T=24,B=innerHeight-196,x=(L+R)/2,y=(T+B)/2;
+ const dx=Math.max(16-x,0,x-410),dy=Math.max(16-y,0,y-140),clear=Math.hypot(dx,dy)-12;
+ const ro=Math.max(150,Math.min((R-L)/2,(B-T)/2,clear));return{x,y,ri:ro-band,band};}
+function homeX(){return ringBox().x*pr;}
+function homeY(){return 1-ringBox().y/innerHeight;}
 function homePitch(){return W<Hh?.1:.26;}
 function lensOn(){return crystalOn&&Intro.state==='done';}
 function clampPitch(p){const w=MODES[cur].p.wide;return Math.max(w?-.7:-1.05,Math.min(w?.45:.75,p));}
@@ -964,8 +1044,8 @@ function lodBase(){const m=MODES[cur].p;if(source==='camera')return 0;const span
  if(lensOn()){const s=U.uRectScale.value;return Math.max(0,Math.log2(s.x*W/span));}return 0;}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);const v=new THREE.Vector2();renderer.getDrawingBufferSize(v);W=v.x;Hh=v.y;
  [rtA,rtH].forEach(r=>{r.depthTexture.dispose();r.dispose();});rtA=mkRT(W,Hh);rtH=mkRT(W,Hh);U.tA.value=rtA.texture;U.tH.value=rtH.texture;U.tD.value=rtA.depthTexture;U.uRes.value.set(W,Hh);[camH,camA].forEach(c=>{c.aspect=W/Hh;c.updateProjectionMatrix();});
- const A=W/Hh;U.uR.value=Math.min(W,Hh)*(mobile?.37:.35);
- if(!cFollow){cTarget.set(W/2,Hh*homeY());cPos.copy(cTarget);}
+ const A=W/Hh;U.uR.value=(ringBox().ri-6)*pr;
+ if(!cFollow){cTarget.set(homeX(),Hh*homeY());cPos.copy(cTarget);}
  applyFov();setRectScale();computeIntroPose();}
 function setRectScale(){const A=W/Hh;if(lensOn())U.uRectScale.value.set(A>1?1/A:1,A>1?1:A);else U.uRectScale.value.set(1,1);U.uLodBase.value=lodBase();}
 function applyFov(){const portrait=W<Hh;const m=MODES[cur].p;camA.fov=m.vfov*(portrait&&m.vfov>20?1.25:1);camH.fov=60*(portrait?1.25:1);camA.updateProjectionMatrix();camH.updateProjectionMatrix();}
@@ -996,28 +1076,81 @@ function renderCard(i){const m=MODES[i];$('cName').firstChild.nodeValue=m.name;$
  const note=source==='camera'&&m.camNote?m.camNote:(typeof Eye!=='undefined'&&Eye.active()&&m.eyeNote?m.eyeNote:'');
  $('cGap').textContent=m.gap;$('cCam').textContent=note;$('cCam').hidden=!note;}
 
+/* Line icons for the scope ring (24×24, drawn in currentColor). Animals as small silhouettes; eye conditions as a field of view showing what is lost. */
+const IC={
+ human:'<circle cx="12" cy="12" r="8"/><path d="M4.5 12c2-3.5 4.5-5 7.5-5s5.5 1.5 7.5 5c-2 3.5-4.5 5-7.5 5s-5.5-1.5-7.5-5z"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
+ protan:'<circle cx="12" cy="12" r="8"/><path d="M6.3 17.7A8 8 0 0 1 17.7 6.3z" fill="currentColor" opacity=".55"/>',
+ macular:'<circle cx="12" cy="12" r="8"/><path d="M12 8.2c2.3 0 3.6 1.5 3.6 3.6 0 2.4-1.6 4-3.8 4-2.1 0-3.5-1.7-3.4-3.9.1-2.2 1.5-3.7 3.6-3.7z" fill="currentColor"/>',
+ tritan:'<circle cx="12" cy="12" r="8"/><path d="M4 12a8 8 0 0 0 16 0z" fill="currentColor" opacity=".55"/>',
+ achromat:'<circle cx="12" cy="12" r="8"/><path d="M5.5 9h13M4.3 12h15.4M5.5 15h13"/>',
+ cataract:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5" fill="currentColor" opacity=".35"/><circle cx="12" cy="12" r="2.6" fill="currentColor" opacity=".5"/>',
+ glaucoma:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zm0 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8z" fill="currentColor" fill-rule="evenodd" opacity=".55"/>',
+ diabetic:'<circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r="1.8" fill="currentColor"/><circle cx="14.8" cy="13.8" r="1.4" fill="currentColor"/><circle cx="10.5" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="8.6" r=".8" fill="currentColor"/>',
+ hemianopia:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" opacity=".6"/>',
+ floaters:'<circle cx="12" cy="12" r="8"/><path d="M7.5 10c1.2-1.4 2.4 1.2 3.6 0s2.4-1.2 3.2.2M10 14.6c1-.9 1.9.8 2.9 0"/><circle cx="15.6" cy="14.4" r=".9" fill="currentColor"/>',
+ astig:'<circle cx="12" cy="12" r="8"/><path d="M7.5 15.5l9-7M9 17l6.5-5M8 12.5l5-4"/>',
+ myopia:'<circle cx="12" cy="12" r="8"/><path d="M5.5 15l3.5-4 2.4 2.4 3.1-3.9 4 5.5" stroke-dasharray="1.6 1.6"/>',
+ presbyopia:'<circle cx="7.3" cy="13" r="3.3"/><circle cx="16.7" cy="13" r="3.3"/><path d="M10.6 12.6c.9-.7 1.9-.7 2.8 0M4 12.2l-.8-3M20 12.2l.8-3"/>',
+ aura:'<circle cx="12" cy="12" r="8"/><path d="M6.5 13.5l1.4-2.3 1.5 2.2 1.5-2.4 1.5 2.3 1.5-2.4 1.5 2.3 1.5-2.2"/>',
+ newborn:'<circle cx="12" cy="13" r="6.5"/><path d="M12 6.5c-.4-1.6.8-2.6 2-2M9.6 12.4h.01M14.4 12.4h.01M10.3 15.6c1 .8 2.4.8 3.4 0"/>',
+ cat:'<path d="M5.5 10.5L5 4.5l4 3h6l4-3-.5 6c.6 4.6-2.6 8.5-6.5 8.5s-7.1-3.9-6.5-8.5z"/><path d="M9.6 12v1.6M14.4 12v1.6M11.2 15.6l.8.6.8-.6"/>',
+ dog:'<path d="M8 6.2c1.1-1 2.5-1.5 4-1.5s2.9.5 4 1.5l.4 8.3c0 2.7-2 4.8-4.4 4.8s-4.4-2.1-4.4-4.8z"/><path d="M8 6.2C5.4 6 3.8 9.4 4.6 12.8c1.3.2 2.4-.6 3.2-1.9M16 6.2c2.6-.2 4.2 3.2 3.4 6.6-1.3.2-2.4-.6-3.2-1.9"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>',
+ horse:'<path d="M14.5 3.5l-1.2 2.8C9.6 7 6.6 10.2 6 14.4L5.4 20h5l.8-4.2 4.6 1.8c1.6.4 2.9-.9 2.4-2.5L15.6 8.4l.6-4z"/><circle cx="14.6" cy="10.2" r=".8" fill="currentColor"/>',
+ eagle:'<path d="M5 19c0-6 3.2-10.5 8.6-10.5 3 0 5.4 1.1 6.4 3.3l-3.4.9c-.5 3.3-3.3 5.5-6.6 6.3z"/><path d="M20 11.8c-.4 1.2-1.4 1.8-2.4 1.6"/><circle cx="14.6" cy="11.2" r=".9" fill="currentColor"/>',
+ bee:'<ellipse cx="12" cy="14.5" rx="3.6" ry="5"/><path d="M8.6 13h6.8M8.7 16h6.6"/><ellipse cx="8.4" cy="8.2" rx="3" ry="2" transform="rotate(-30 8.4 8.2)"/><ellipse cx="15.6" cy="8.2" rx="3" ry="2" transform="rotate(30 15.6 8.2)"/><circle cx="12" cy="9.2" r="1.6" fill="currentColor"/>',
+ fly:'<ellipse cx="12" cy="15" rx="2.6" ry="4.2"/><circle cx="10.2" cy="9.6" r="1.7" fill="currentColor"/><circle cx="13.8" cy="9.6" r="1.7" fill="currentColor"/><path d="M9.6 12.6C6.4 12 4 13.4 4.6 15.6c1.4.5 3.6-.4 5-1.6M14.4 12.6c3.2-.6 5.6.8 5 3-1.4.5-3.6-.4-5-1.6"/>',
+ snake:'<path d="M4 19.5h4.5c2.4 0 3.5-1.6 3.5-3.4s-1.4-3.1-3.4-3.1-3.1-1.2-3.1-3 1.5-3.2 3.6-3.2H15"/><path d="M15 5.5c2.2-1 4.3 0 4.3 1.3S17.2 8.3 15 7.6M19.3 6.8l1.4-.7M19.3 6.8l1.4.8"/><circle cx="16.6" cy="6.4" r=".6" fill="currentColor"/>',
+ chameleon:'<path d="M3.5 12.5c1.8-4.2 7.6-5.6 11.8-3.6l4.7 2.6-4.6 1.4c-2.6 2.6-7 2.9-9.4 1"/><path d="M6 13.9c-1.9 1.4-1.2 4.4 1.2 4.4 1.6 0 2.2-1.6 1.2-2.5-.7-.6-1.6-.2-1.5.6"/><circle cx="14.2" cy="10.9" r="1.5"/><circle cx="14.2" cy="10.9" r=".5" fill="currentColor"/>',
+ owl:'<path d="M6.5 6.5L8.4 8c1.1-.6 2.3-.9 3.6-.9s2.5.3 3.6.9l1.9-1.5-.3 3c.9 1.4 1.3 3 1.3 4.6 0 3.6-2.9 5.9-6.5 5.9s-6.5-2.3-6.5-5.9c0-1.6.4-3.2 1.3-4.6z"/><circle cx="9.6" cy="11.6" r="1.9"/><circle cx="14.4" cy="11.6" r="1.9"/><circle cx="9.6" cy="11.6" r=".7" fill="currentColor"/><circle cx="14.4" cy="11.6" r=".7" fill="currentColor"/><path d="M11.4 14l.6.9.6-.9"/>',
+ goat:'<path d="M9 9.2c-.4-2.6-2.3-4.6-4.8-4.4 1.6.6 2.6 2 2.8 3.8M15 9.2c.4-2.6 2.3-4.6 4.8-4.4-1.6.6-2.6 2-2.8 3.8"/><path d="M8.2 9.6h7.6l-.8 6.2c-.3 1.6-1.6 2.7-3 2.7s-2.7-1.1-3-2.7z"/><path d="M11 18.4l1 2.6 1-2.6"/><path d="M9.6 12h1.6M12.8 12h1.6"/>',
+ dragonfly:'<path d="M12 7.5v13"/><circle cx="12" cy="6" r="1.6" fill="currentColor"/><ellipse cx="7.2" cy="9.2" rx="4.6" ry="1.4" transform="rotate(-8 7.2 9.2)"/><ellipse cx="16.8" cy="9.2" rx="4.6" ry="1.4" transform="rotate(8 16.8 9.2)"/><ellipse cx="7.6" cy="12.4" rx="4" ry="1.2" transform="rotate(10 7.6 12.4)"/><ellipse cx="16.4" cy="12.4" rx="4" ry="1.2" transform="rotate(-10 16.4 12.4)"/>',
+ spider:'<ellipse cx="12" cy="15.4" rx="3.2" ry="3.6"/><circle cx="12" cy="10" r="2.6"/><circle cx="11" cy="9.6" r=".8" fill="currentColor"/><circle cx="13" cy="9.6" r=".8" fill="currentColor"/><path d="M9.6 9.4L6 6.6 4.5 8M9.4 11L5 10.6 3.8 12.8M14.4 9.4L18 6.6 19.5 8M14.6 11l4.4-.4 1.2 2.2M9.2 13.4L5.4 15.2l-.6 2.6M14.8 13.4l3.8 1.8.6 2.6"/>',
+ bat:'<path d="M12 9.5c.9-1.4.9-2.8.9-2.8l.8 1.7c4-1.8 7.2-.6 8.3 1.6-1.6-.2-2.6.6-2.9 2-1.4-.7-2.8-.4-3.6.9-.9-.6-2.4-.5-3.5.9-1.1-1.4-2.6-1.5-3.5-.9-.8-1.3-2.2-1.6-3.6-.9-.3-1.4-1.3-2.2-2.9-2C3.1 7.8 6.3 6.6 10.3 8.4l.8-1.7s0 1.4.9 2.8z"/>',
+ mantis:'<path d="M5 15.5c.8-4 4.4-6.6 8.6-6.6 2.6 0 4.6 1 5.6 2.6l-2.6 1-1 2.6-2.4.2-1.6 2.2-2.6-.3L7 19z"/><path d="M8.4 12.2l1.2 3.4M11.4 10.6l.8 3.6M14.4 10.4l.3 3.4"/><path d="M18.6 11.2l1.4-3.4M17.2 10.4l.6-3.6"/><circle cx="20" cy="7.6" r=".9" fill="currentColor"/><circle cx="17.8" cy="6.6" r=".9" fill="currentColor"/>',
+ robin:'<path d="M5 15.2c0-4.6 3-8.2 7.2-8.2 2.6 0 4.2 1.4 5 3.2l2.6.6-2.4 1.4c-.4 3.8-3.6 6.6-7.6 6.6L4 19.4z"/><path d="M14.8 12.2c.2 2.6-1.4 4.6-3.8 5.2" opacity=".7"/><circle cx="14.6" cy="9.8" r=".8" fill="currentColor"/>'
+};
+
 /* ---------- scope ring around the lens ---------- */
 const dial=$('sring'),dialRing=$('dialRing');let dialAng=0,dialDrag=null,dialIds=[],ringGeo={x:0,y:0,ri:0,band:34};
 const dialStep=()=>360/Math.max(1,dialIds.length);
 function buildDial(){dialIds=MODES.map((m,k)=>k).filter(k=>MODES[k].grp===group);dialRing.querySelectorAll('.tk').forEach(e=>e.remove());
- dialIds.forEach((k,j)=>{const t=document.createElement('span');t.className='tk';t.style.setProperty('--a',(-j*dialStep())+'deg');t.style.background=MODES[k].sw;dialRing.appendChild(t);});
+ dialIds.forEach((k,j)=>{const t=document.createElement('span');t.className='tk';t.style.setProperty('--a',(-j*dialStep())+'deg');t.dataset.k=k;t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[MODES[k].id]||'')+'</svg>';dialRing.appendChild(t);});
  dial.setAttribute('aria-valuemax',dialIds.length);}
 function syncDial(i){const j=dialIds.indexOf(i);if(j<0)return;const s=dialStep(),target=j*s;dialAng=target+360*Math.round((dialAng-target)/360);
- dialRing.style.transform='rotate('+dialAng+'deg)';$('dialLbl').textContent=MODES[i].name;
+ dialRing.style.transform='rotate('+dialAng+'deg)';dialRing.style.setProperty('--ring',dialAng+'deg');$('dialLbl').textContent=MODES[i].name;markTick(i);syncPicker(i);
  dial.setAttribute('aria-valuenow',j+1);dial.setAttribute('aria-valuetext',MODES[i].name);}
 function ringOn(){return lensOn()&&source==='meadow';}
-function placeRing(){const band=innerWidth<=760?24:34,ri=U.uR.value/pr+6,x=innerWidth/2,y=innerHeight*(1-homeY());
+function placeRing(){const b=ringBox(),band=b.band,ri=U.uR.value/pr+6,x=b.x,y=b.y;
  ringGeo={x,y,ri,band};dial.style.setProperty('--ri',ri+'px');dial.style.left=x+'px';dial.style.top=y+'px';}
 const angAt=e=>Math.atan2(e.clientY-ringGeo.y,e.clientX-ringGeo.x)*180/Math.PI;
 function ringHit(e){if(!ringOn())return false;const d=Math.hypot(e.clientX-ringGeo.x,e.clientY-ringGeo.y);return d>ringGeo.ri-6&&d<ringGeo.ri+ringGeo.band+12;}
 function ringStart(e){e.preventDefault();dialDrag={id:e.pointerId,last:angAt(e)};dial.classList.add('drag');}
 function ringMove(e){const a=angAt(e);let d=a-dialDrag.last;if(d>180)d-=360;if(d<-180)d+=360;dialDrag.last=a;dialAng+=d;
- dialRing.style.transform='rotate('+dialAng+'deg)';const n=dialIds.length,j=((Math.round(dialAng/dialStep())%n)+n)%n,k=dialIds[j];
- if(k!==(pending!==null?pending:cur)){select(k);$('dialLbl').textContent=MODES[k].name;}}
+ dialRing.style.transform='rotate('+dialAng+'deg)';dialRing.style.setProperty('--ring',dialAng+'deg');const n=dialIds.length,j=((Math.round(dialAng/dialStep())%n)+n)%n,k=dialIds[j];
+ if(k!==(pending!==null?pending:cur)){select(k);$('dialLbl').textContent=MODES[k].name;markTick(k);}}
+function markTick(i){dialRing.querySelectorAll('.tk').forEach(t=>t.classList.toggle('cur',+t.dataset.k===i));}
 function ringEnd(){if(!dialDrag)return;dialDrag=null;dial.classList.remove('drag');syncDial(pending!==null?pending:cur);}
 dial.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();step(1);}else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+
+/* ---------- wheel picker ---------- */
+const pTrack=$('pTrack'),pWheel=$('pWheel');let pItems=[],pPos=0,pTarget=0,pDrag=null,pRaf=0;
+const pSpace=()=>innerWidth<=760?62:76;
+function buildPicker(){pTrack.innerHTML='';pItems=dialIds.map((k,j)=>{const b=document.createElement('button');b.type='button';b.className='pitem';b.style.background=MODES[k].sw;
+ b.setAttribute('aria-label',MODES[k].name);b.dataset.j=j;b.onclick=e=>{if(pDrag&&pDrag.moved)return;select(k);};pTrack.appendChild(b);return b;});pPos=pTarget=Math.max(0,dialIds.indexOf(cur));layoutPicker();}
+function layoutPicker(){const n=pItems.length,S=pSpace();pItems.forEach((b,j)=>{let o=j-pPos;o-=n*Math.round(o/n);const a=Math.abs(o);
+ const sc=Math.max(.45,1.12-a*.16),op=Math.max(0,1-a*.2),x=o*S*(1-Math.min(a,6)*.035);b.style.transform='translateX('+x+'px) scale('+sc+')';b.style.opacity=op;b.tabIndex=a<.5?0:-1;b.style.zIndex=String(100-Math.round(a*10));});}
+function animPicker(){cancelAnimationFrame(pRaf);const tick=()=>{const d=pTarget-pPos;if(Math.abs(d)<.002){pPos=pTarget;layoutPicker();return;}pPos+=d*(calmMQ.matches?1:.22);layoutPicker();pRaf=requestAnimationFrame(tick);};tick();}
+function syncPicker(i){const j=dialIds.indexOf(i);if(j<0||pDrag)return;const n=dialIds.length;pTarget=j+n*Math.round((pPos-j)/n);animPicker();$('pZh').textContent=MODES[i].zh;$('dialLbl').textContent=MODES[i].name;}
+pWheel.addEventListener('pointerdown',e=>{if(e.target.closest('.pmore'))return;pWheel.setPointerCapture(e.pointerId);pWheel.classList.add('drag');cancelAnimationFrame(pRaf);pDrag={id:e.pointerId,x:e.clientX,p:pPos,moved:false};});
+pWheel.addEventListener('pointermove',e=>{if(!pDrag||e.pointerId!==pDrag.id)return;const dx=e.clientX-pDrag.x;if(Math.abs(dx)>4)pDrag.moved=true;pPos=pDrag.p-dx/pSpace();layoutPicker();
+ const n=pItems.length,j=((Math.round(pPos)%n)+n)%n,k=dialIds[j];if(pDrag.moved&&k!==(pending!==null?pending:cur)){select(k);$('dialLbl').textContent=MODES[k].name;$('pZh').textContent=MODES[k].zh;}});
+const pEnd=e=>{if(!pDrag)return;const was=pDrag;pWheel.classList.remove('drag');pTarget=Math.round(pPos);animPicker();setTimeout(()=>{pDrag=null;},0);
+ if(!was.moved){const el=document.elementFromPoint(e.clientX,e.clientY);const it=el&&el.closest('.pitem');if(it)select(dialIds[+it.dataset.j]);}};
+pWheel.addEventListener('pointerup',pEnd);pWheel.addEventListener('pointercancel',pEnd);
+pWheel.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const now=performance.now();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(now-lastWheel<220||Math.abs(d)<4)return;lastWheel=now;step(d>0?1:-1);},{passive:false});
+addEventListener('resize',()=>layoutPicker());
 let group=1;
-function showGroup(g){group=g;chips.forEach((c,k)=>{c.hidden=MODES[k].grp!==g;});[0,1].forEach(k=>$('tab'+k).setAttribute('aria-selected',k===g));strip.scrollLeft=0;buildDial();}
+function showGroup(g){group=g;chips.forEach((c,k)=>{c.hidden=MODES[k].grp!==g;});[0,1].forEach(k=>$('tab'+k).setAttribute('aria-selected',k===g));strip.scrollLeft=0;buildDial();buildPicker();}
 function step(d){const ids=MODES.map((m,k)=>k).filter(k=>MODES[k].grp===group);const k=ids.indexOf(cur);select(ids[(k+d+ids.length)%ids.length]);}
 showGroup(1);
 [0,1].forEach(g=>{$('tab'+g).onclick=()=>{if(group===g)return;showGroup(g);select(MODES.findIndex(m=>m.grp===g));};});
@@ -1040,7 +1173,7 @@ canvas.addEventListener('pointermove',e=>{
  else if(e.pointerType==='mouse'&&!drag&&!Eye.active()&&!MODES[cur].p.lock&&!ringOn()){cFollow=true;cTarget.set(e.clientX*pr,(innerHeight-e.clientY)*pr);}});
 const endDrag=()=>{ringEnd();drag=null;canvas.classList.remove('drag');};
 canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
-canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!drag&&!Eye.active()&&source!=='camera'){cFollow=false;cTarget.set(W/2,Hh*homeY());}});
+canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!drag&&!Eye.active()&&source!=='camera'){cFollow=false;cTarget.set(homeX(),Hh*homeY());}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(Intro.state!=='done')return;const now=performance.now();if(now-lastWheel<380||Math.abs(e.deltaY)<4)return;lastWheel=now;step(e.deltaY>0?1:-1);},{passive:false});
 addEventListener('keydown',e=>{if(Intro.state!=='done'||e.target===dial)return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);});
 addEventListener('resize',resize);
@@ -1170,18 +1303,24 @@ $('srcBtn').onclick=run(async()=>{if(source==='camera'){setSource('meadow');retu
  if(live(Cams.track)){await setWorld(Cams.track,'user');return;}
  gate.hidden=false;});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!gate.hidden)gate.hidden=true;});
+let chintT=0;function centerHint(html,ms){const h=$('chint');h.innerHTML=html;const bx=ringBox();h.style.top=bx.y+'px';h.style.left=bx.x+'px';requestAnimationFrame(()=>h.classList.add('on'));clearTimeout(chintT);chintT=setTimeout(()=>h.classList.remove('on'),ms||6000);}
 function setCover(on){for(const o of coverHide)o.visible=!on;scope.visible=on;}
 setCover(true);
 function enterScope(){if(Intro.state!=='intro')return;Intro.state='enter';Intro.t=0;Intro.closed=false;Intro.dur=calmMQ.matches?.8:2.4;
  $('intro').classList.add('leaving');mark.hidden=true;}
 function leaveCover(){Intro.state='done';camA.position.copy(P1);camH.position.copy(P1);pitch=homePitch();yaw=0;setCover(false);
  document.body.classList.remove('overlook');$('intro').hidden=true;mark.hidden=true;setRectScale();updateHint();
- cFollow=false;cTarget.set(W/2,Hh*homeY());cPos.copy(cTarget);idle=0;syncDial(cur);}
+ cFollow=false;cTarget.set(homeX(),Hh*homeY());cPos.copy(cTarget);idle=0;syncDial(cur);}
 function finishEnter(){leaveCover();Intro.justEntered=true;}
-function startIntro(){stopAll();$('srcBtn').hidden=true;gate.hidden=true;source='meadow';$('srcBtn').setAttribute('aria-pressed',false);$('flipBtn').hidden=true;
+function startIntro(){$('chint').classList.remove('on');setCard(false);stopAll();$('srcBtn').hidden=true;gate.hidden=true;source='meadow';$('srcBtn').setAttribute('aria-pressed',false);$('flipBtn').hidden=true;
  showGroup(1);chips.forEach((c,k)=>c.setAttribute('aria-pressed',k===0));pending=null;blink=0;blinkState='idle';
  Intro.state='intro';Intro.t=0;Intro.closed=false;Intro.justEntered=false;applyMode(0);syncDial(0);setCover(true);
  document.body.classList.add('overlook');const it=$('intro');it.hidden=false;it.classList.remove('leaving');mark.hidden=false;updateHint();}
+
+function setCard(on){$('card').classList.toggle('open',on);$('infoBtn').setAttribute('aria-expanded',on);if(on)$('cardClose').focus({preventScroll:true});}
+$('infoBtn').onclick=()=>setCard(!$('card').classList.contains('open'));
+$('cardClose').onclick=()=>{setCard(false);$('infoBtn').focus({preventScroll:true});};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('card').classList.contains('open'))setCard(false);});
 $('enterBtn').onclick=enterScope;mark.onclick=enterScope;$('backBtn').onclick=startIntro;
 $('arBtn').onclick=()=>{if(Intro.state!=='intro')return;leaveCover();run(startAR)();};
 if(mobile)$('enterBtn').textContent='Tap the scope to start';
@@ -1221,11 +1360,11 @@ resize();applyMode(0);updateHint();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(blinkState==='closing'){blink+=dt/.13;if(blink>=1){blink=1;if(Intro.state==='enter')finishEnter();if(pending!==null){applyMode(pending);pending=null;}blinkState='opening';}}
  else if(blinkState==='opening'){blink-=dt/(Intro.justEntered?.7:.26);if(blink<=0){blink=0;blinkState='idle';
-  if(Intro.justEntered){Intro.justEntered=false;toast(mobile?'Drag to look around, and down. Turn the ring around the lens to switch eyes.':'Drag to look around, and down. Turn the ring around the lens to switch eyes. For a webcam, Camera modes lets the lens follow your gaze.',7000);}}}
+  if(Intro.justEntered){Intro.justEntered=false;centerHint('Drag the wheel to look through another eye',6500);}}}
  U.uBlink.value=blink*blink*(3-2*blink);
  ts+=(MODES[cur].p.ts-ts)*Math.min(1,dt*4);simT+=dt*ts;animate(simT,dt*ts);
  const m=MODES[cur].p,inside=Intro.state==='done';
- const home=()=>cTarget.set(W/2,Hh*homeY());
+ const home=()=>cTarget.set(homeX(),Hh*homeY());
  if(!inside)introPose(now,dt);
  else{Eye.tick(now);
   if(m.lock){home();if(Eye.gazeOk()&&source==='meadow'&&!drag){const g=Eye.g,dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.15)/.85;yaw-=dz(g.x)*dt*1.3;pitch=clampPitch(pitch+dz(g.y)*dt*.6);idle=0;}}
