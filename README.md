@@ -69,8 +69,8 @@ Where every figure comes from, vision and hearing: [Sources page](https://yche13
 | Switch eyes | Drag the wheel or the ring, arrow keys, or a slow blink (eye-tracked) | Swipe the wheel or the ring, or a slow blink (eye-tracked) |
 | Take a photo | Click the centre circle | Tap the centre circle |
 | Info / About | Info under the name; eye icon at the top right. Swipe up to close | Same |
-| Pupil lens, eye tracking, sound | Icons at the top right, next to About | Settings menu, as on/off switches |
-| AR camera | Not on desktop | Settings menu; Flip camera appears under it |
+| Pupil lens, through your eyes (eye tracking), sound | Icons at the top right, next to About | Settings menu, as on/off switches; the eye panel folds small with its − button |
+| Through the camera (AR) | Not on desktop | Settings menu; Flip camera appears under it |
 
 ## Accessibility and safety
 
