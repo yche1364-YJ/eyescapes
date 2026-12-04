@@ -2,6 +2,9 @@
 
 **What you see is only your version of the world.**
 
+**[Experience it live → yche1364-yj.github.io/eyescapes](https://yche1364-yj.github.io/eyescapes/)**  
+Works in a desktop or phone browser. Real-world AR needs a phone; eye tracking needs a camera.
+
 ![Eyescapes cover: a viewing scope on a cliff, looking out over the sea](docs/screenshots/01-cover.jpg)
 
 Eyescapes is a web piece about seeing. You stand on a seaside overlook, step up to a viewing scope, and look out to sea through the eyes of 15 animals and 15 human eye conditions, and hear it through their ears. It is the same world each time; only what you can perceive changes.
