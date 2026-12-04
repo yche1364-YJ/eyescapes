@@ -21,6 +21,8 @@ Even you, reading this right now, may not see what I see. Every pair of eyes is 
 
 ### Take a photo
 
+![Photo preview with Save and Discard](docs/screenshots/08-photo.jpg)
+
 Tap the circle in the middle of the colour wheel (the eye you are looking through) to take a photo of the lens. A preview opens first, with the eye's name; choose **Save** or **Discard** (or tap outside to discard). On a phone, Save opens the share sheet so the photo can go straight to Photos.
 
 ### Three of the 30 views
