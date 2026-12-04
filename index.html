@@ -417,6 +417,17 @@ body.overlook .aboutBtn{display:none!important}
  .apage p{font-size:15px!important}.apage p.lead{font-size:16.5px!important}.apage h2{font-size:27px!important}.apage h3{font-size:24px!important}.apage .alinks a{font-size:14px!important}
 }
 .aboutBtn{display:none!important}
+.shotv{position:fixed;inset:0;z-index:14;display:grid;place-items:center;padding:20px;background:rgba(6,8,12,.35)}
+.shotv .sbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:scale(.96);transition:opacity .3s ease,transform .3s ease}
+.shotv.on .sbox{opacity:1;transform:none}
+.shotv img{display:block;max-width:min(420px,calc(100vw - 48px));max-height:calc(100vh - 170px);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.shotv .sacts{display:flex;gap:26px;align-items:center}
+.shotv .ssave,.shotv .sdis{border:0;background:none;cursor:pointer;font:500 15px/1 var(--body);letter-spacing:.06em;padding:10px 6px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.shotv .ssave{color:#fff}.shotv .sdis{color:rgba(238,240,246,.65)}
+.shotv .ssave:hover{opacity:.85}.shotv .sdis:hover{color:#fff}
+.shotv .sclose{position:absolute;top:-6px;right:-6px;transform:translate(50%,-50%);width:40px;height:40px;border:0;background:none;color:rgba(255,255,255,.75);font:200 30px/1 var(--body);cursor:pointer}
+.shotv button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+@media (max-width:760px){.shotv .sclose{top:-14px;right:10px;transform:none}}
 </style>
 </head>
 <body class="overlook">
@@ -506,6 +517,7 @@ body.overlook .aboutBtn{display:none!important}
 <button class="scopeMark" id="scopeMark" type="button" aria-label="Look through the scope"></button>
 
 <div class="chint" id="chint" aria-live="polite"></div>
+<div class="shotv" id="shotV" hidden><div class="sbox" role="dialog" aria-modal="true" aria-label="Snapshot"><button class="sclose" id="shotX" type="button" aria-label="Discard">×</button><img id="shotImg" alt="Snapshot of the current view"><div class="sacts"><button class="ssave" id="shotSave" type="button">Save</button><button class="sdis" id="shotDis" type="button">Discard</button></div></div></div>
 <button class="aboutBtn" id="aboutBtn" type="button" aria-haspopup="dialog">About</button>
 <div class="about" id="about" hidden>
   <div class="astack" id="aStack" role="dialog" aria-modal="true" aria-label="About Eyescapes">
@@ -1475,7 +1487,7 @@ function camError(e){console.error(e);const n=e&&e.name;
   n==='NotReadableError'?'The camera is busy in another app. Close it and try again.':'The camera could not start. Reload the page and try again.',8000);}
 function updateHint(){$('hint').textContent=Eye.active()?'Look around to move the lens · Hold a long blink or turn the ring to switch eyes':
  source==='camera'?'Drag to move the lens · Turn the lens ring to switch eyes':'Drag to look around, and down · Turn the lens ring to switch eyes';}
-function setSource(s){source=s;$('srcBtn').setAttribute('aria-pressed',s==='camera');$('flipBtn').hidden=!(s==='camera'&&mobile);
+function setSource(s){source=s;try{Sound.quiet(s==='camera');}catch(e){}$('srcBtn').setAttribute('aria-pressed',s==='camera');$('flipBtn').hidden=!(s==='camera'&&mobile);
  if(s==='camera'){cFollow=true;}applyMode(cur);updateHint();}
 async function setWorld(s,facing){Cams.world=s;worldFacing=facing;worldVideo.srcObject=s;vidMat.uniforms.uM.value=facing==='user'?1:0;try{await worldVideo.play();}catch(e){}setSource('camera');}
 function stopAll(){new Set([Cams.world,Cams.track]).forEach(stopStream);Cams.world=Cams.track=null;worldVideo.srcObject=null;Eye.stop();}
@@ -1580,17 +1592,23 @@ function takeShot(){try{const b=ringBox(),R=Math.round((b.ri-7)*pr),cx=Math.roun
  g.fillStyle='rgba(238,240,246,.45)';g.font='500 22px "Figtree", system-ui, sans-serif';g.fillText('EYESCAPES  ·  What you see is only your version of the world.',W/2,H-60);
  const fl=document.createElement('div');fl.style.cssText='position:fixed;inset:0;background:#fff;opacity:.6;z-index:20;pointer-events:none;transition:opacity .45s ease';document.body.appendChild(fl);requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.opacity='0';}));setTimeout(()=>fl.remove(),600);
  Sound.ping(true);
- c.toBlob(async bl=>{const fn='eyescapes-'+m.id+'.png';const f=new File([bl],fn,{type:'image/png'});
-  if(mobile&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Eyescapes · '+m.name});return;}catch(e){if(e&&e.name==='AbortError')return;}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast('Saved '+fn,2200);},'image/png');}catch(e){toast('Could not take a snapshot here.',2600);}}
+ c.toBlob(bl=>openShot(bl,m),'image/png');}catch(e){toast('Could not take a snapshot here.',2600);}}
 $('aboutTop').onclick=()=>{setMenu(false);openAbout();};
+let shotBlob=null,shotMode=null,shotUrl=null;
+function openShot(bl,m){shotBlob=bl;shotMode=m;if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=URL.createObjectURL(bl);$('shotImg').src=shotUrl;const v=$('shotV');v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));$('shotSave').focus({preventScroll:true});}
+function closeShot(){const v=$('shotV');v.classList.remove('on');setTimeout(()=>{v.hidden=true;},250);}
+async function saveShot(){if(!shotBlob)return;const fn='eyescapes-'+shotMode.id+'.png';const f=new File([shotBlob],fn,{type:'image/png'});
+ if(mobile&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Eyescapes · '+shotMode.name});closeShot();return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ const a=document.createElement('a');a.href=shotUrl;a.download=fn;document.body.appendChild(a);a.click();a.remove();closeShot();toast('Saved '+fn,2200);}
+$('shotSave').onclick=saveShot;$('shotDis').onclick=closeShot;$('shotX').onclick=closeShot;$('shotV').addEventListener('click',e=>{if(e.target===$('shotV'))closeShot();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shotV').hidden){closeShot();e.stopImmediatePropagation();}},true);
 $('enterBtn').onclick=enterScope;mark.onclick=enterScope;$('backBtn').onclick=startIntro;
 $('arBtn').onclick=()=>{if(Intro.state!=='intro')return;autoSound();Sound.phase('inside');leaveCover();run(startAR)();};
 if(mobile)$('enterBtn').textContent='Tap the scope to start';
 
 
 /* ---------- sound (synthesized, starts on tap) ---------- */
-const Sound=(()=>{let ac=null,master=null,on=false,nodes=[],timer=null,mode='human',noise=null,bed=null,musG=null,musT=null,phase='music',timers=[],worldIn=null,earHP=null,earLP=null,vG=null,birdG=null,ultraG=null,rumG=null;
+const Sound=(()=>{let ac=null,master=null,on=false,nodes=[],timer=null,mode='human',noise=null,bed=null,musG=null,musT=null,phase='music',quietAR=false,timers=[],worldIn=null,earHP=null,earLP=null,vG=null,birdG=null,ultraG=null,rumG=null;
  function init(){ac=new (window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{if(on&&ac.state!=='running')setTimeout(()=>{try{ac.resume();}catch(e){}},250);};master=ac.createGain();master.gain.value=0;master.connect(ac.destination);bed=ac.createGain();bed.gain.value=phase==='music'?1:0;worldIn=ac.createGain();earHP=ac.createBiquadFilter();earHP.type='highpass';earHP.frequency.value=20;earHP.Q.value=.6;earLP=ac.createBiquadFilter();earLP.type='lowpass';earLP.frequency.value=20000;earLP.Q.value=.6;worldIn.connect(earHP);earHP.connect(earLP);earLP.connect(master);const G=()=>{const g=ac.createGain();g.gain.value=0;g.connect(worldIn);return g;};vG=G();birdG=G();ultraG=G();rumG=G();bed.connect(worldIn);musG=ac.createGain();musG.gain.value=0;musG.connect(worldIn);
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const s=ac.createBufferSource();s.buffer=noise;s.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;const g=ac.createGain();g.gain.value=.07;
@@ -1698,14 +1716,14 @@ const Sound=(()=>{let ac=null,master=null,on=false,nodes=[],timer=null,mode='hum
  function start(){clear();mix();if(!on||phase!=='inside')return;const E=ear(),md=MODES.find(x=>x.id===mode);
   if(E[2]>0)murmur(E[3]);if(E[4]>0)chirp();if(E[5]>0)ultra();if(E[6]>0)rumble();
   if(mode==='bat')clicks();else if(mode==='owl')timers.push(setTimeout(hoot,3000));else if(mode==='cat')purr();else if(mode==='bee')waggle();else if(mode==='fly')buzz(176,183,420,.05,4);else if(mode==='dragonfly')buzz(48,52,300,.05,30);}
- return{toggle(){if(!ac)init();on=!on;ac.resume();master.gain.setTargetAtTime(on?.6:0,ac.currentTime,.15);if(on&&phase==='music'&&!musT){setPhase('music');}else start();return on;},phase:setPhase,unlock(){if(ac&&ac.state!=='running'){try{ac.resume();}catch(e){}}},ping(hi){if(!ac||!on)return;const t=ac.currentTime,f=hi?784:659.3;[[1,.05],[2,.016],[3.01,.008]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;o.detune.value=Math.random()*6-3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0003,t+1.6/m+.4);o.connect(g);g.connect(padIn||master);o.start(t);o.stop(t+2.2);});},mode(m){mode=m;if(ac)start();}};})();
+ return{toggle(){if(!ac)init();on=!on;ac.resume();master.gain.setTargetAtTime(on&&!quietAR?.6:0,ac.currentTime,.15);if(on&&phase==='music'&&!musT){setPhase('music');}else start();return on;},phase:setPhase,quiet(q){quietAR=!!q;if(ac&&master)master.gain.setTargetAtTime(on&&!quietAR?.6:0,ac.currentTime,.2);},unlock(){if(ac&&ac.state!=='running'){try{ac.resume();}catch(e){}}},ping(hi){if(!ac||!on)return;const t=ac.currentTime,f=hi?784:659.3;[[1,.05],[2,.016],[3.01,.008]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;o.detune.value=Math.random()*6-3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0003,t+1.6/m+.4);o.connect(g);g.connect(padIn||master);o.start(t);o.stop(t+2.2);});},mode(m){mode=m;if(ac)start();}};})();
 
 /* ---------- loop ---------- */
 resize();applyMode(0);updateHint();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(blinkState==='closing'){blink+=dt/.13;if(blink>=1){blink=1;if(Intro.state==='enter')finishEnter();if(pending!==null){applyMode(pending);pending=null;}blinkState='opening';}}
  else if(blinkState==='opening'){blink-=dt/(Intro.justEntered?.7:.26);if(blink<=0){blink=0;blinkState='idle';
-  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow'&&!Eye.active())centerHint('Drag the wheel to look through another eye',6500);}}}
+  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow'&&!Eye.active())centerHint('Drag to switch eyes<br>Tap the centre circle to take a photo',6500);}}}
  U.uBlink.value=blink*blink*(3-2*blink);
  ts+=(MODES[cur].p.ts-ts)*Math.min(1,dt*4);simT+=dt*ts;animate(simT,dt*ts);
  const m=MODES[cur].p,inside=Intro.state==='done';
@@ -1730,7 +1748,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(lens){applySet('normal');renderer.setRenderTarget(rtH);renderer.render(scene,camH);}
  applySet(m.set);
  if(m.wide){for(const F of FACES){renderer.setRenderTarget(F.rt);renderer.render(scene,F.cam);}}else{renderer.setRenderTarget(rtA);renderer.render(scene,camA);}}
- renderer.setRenderTarget(null);renderer.render(postScene,postCam);if(shotReq){shotReq=false;takeShot();}
+ renderer.setRenderTarget(null);renderer.render(postScene,postCam);if(shotReq&&blinkState==='idle'&&blink===0){shotReq=false;takeShot();}
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 })();
