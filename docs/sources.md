@@ -86,7 +86,7 @@ Inside the scope, every view hears the same seaside through that animal's hearin
 | Horse | About 55 Hz–33.5 kHz | Heffner & Heffner (1983), *Behavioral Neuroscience* 97:299–309 |
 | Goat | About 78 Hz–37 kHz | Heffner & Heffner (1990), *Hearing Research* 48:231–240 |
 | Owl (barn owl) | About 200 Hz–12 kHz, far more sensitive than most birds | Dyson, Klump & Gauger (1998), *J Comp Physiol A*; BTO, "Owl hearing" |
-| Eagle, robin | Typical bird range, best around 1–4 kHz | General avian hearing data |
+| Eagle, robin | Typical bird range, best around 1–4 kHz; no bird shown to hear ultrasound (>20 kHz); songbirds most sensitive at 2–3 kHz | Beason (2004), "What can birds hear?", *Proceedings of the Vertebrate Pest Conference* 21, [eScholarship](https://escholarship.org/uc/item/1kp2r437); Dooling, Lohr & Dent (2000), "Hearing in birds and reptiles", in *Comparative Hearing: Birds and Reptiles*, Springer |
 | Bat | Poor below ~2 kHz, hearing into the ultrasonic | [PLOS ONE table, pone.0110832](https://pmc.ncbi.nlm.nih.gov/articles/PMC4212972/table/pone-0110832-t002) |
 | Pit viper (snakes) | Below ~600 Hz; most sensitive 80–160 Hz; ground vibration | Christensen et al. (2012), *J Exp Biol* 215:331–342; Zdenek et al. (2023), *PLOS ONE* |
 | Chameleon | Best around 200–600 Hz; poorest hearing of lizards | Wever, "The ear of the chameleon", *J Exp Zool* |
