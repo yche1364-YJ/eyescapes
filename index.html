@@ -1290,7 +1290,7 @@ function renderCard(i){const m=MODES[i];$('cName').firstChild.nodeValue=m.name;$
  m.peaks.forEach(p=>bar.insertAdjacentHTML('beforeend','<div class="pk" style="left:'+nm2pct(p)+'%"></div>'));
  $('irLbl').innerHTML=m.ir?'700 <span class="ir">+ infrared pits</span>':'700';
  const note=source==='camera'&&m.camNote?m.camNote:(typeof Eye!=='undefined'&&Eye.active()&&m.eyeNote?m.eyeNote:'');
- $('cGap').textContent=m.gap;noOrphan($('cGap'));noOrphan($('cBlurb'));$('cName2').textContent=m.name+'  '+m.zh;$('cName3').textContent=m.name+'  '+m.zh;requestAnimationFrame(()=>{if($('card').classList.contains('open'))cAlignX();});$('cCam').textContent=note;$('cCam').hidden=!note;}
+ $('cGap').textContent=m.gap;noOrphan($('cGap'));noOrphan($('cBlurb'));$('cName2').textContent=m.name+'  '+m.zh;$('cName3').textContent=m.name+'  '+m.zh;requestAnimationFrame(()=>{if($('card').classList.contains('open'))cAlignX();});$('cCam').textContent='';String(note||'').split(/(?<=[.!?])\s+/).forEach((t,i)=>{if(i)$('cCam').appendChild(document.createElement('br'));$('cCam').appendChild(document.createTextNode(t));});$('cCam').hidden=!note;}
 
 /* Line icons for the scope ring (24×24, drawn in currentColor). Animals as small silhouettes; eye conditions as a field of view showing what is lost. */
 const IC={
