@@ -47,7 +47,7 @@ Even you, reading this right now, may not see what I see. Every pair of eyes is 
 
 Every view is a simulation, the closest we can imagine, not what these eyes or ears actually perceive. A screen can only take colour away; it cannot add ultraviolet, infrared or echolocation. Perception differs from person to person, and the figures on each card are approximate. Each view ends with what it cannot show. Eyescapes is an invitation to notice the gap, not a scientific encyclopedia.
 
-Where every figure comes from, vision and hearing: [docs/sources.md](docs/sources.md)
+Where every figure comes from, vision and hearing: [Sources page](https://yche1364-yj.github.io/eyescapes/sources.html) (also in [docs/sources.md](docs/sources.md))
 
 ## Run it
 
