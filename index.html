@@ -478,6 +478,7 @@ body.overlook .aboutBtn{display:none!important}
 .calib p{top:calc(50% + 56px)!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(520px,calc(100% - 48px));text-align:center!important;font-size:15px!important;line-height:1.5}
 #crystalBtn{order:1}#gateBtn{order:2}#srcBtn,#flipBtn{order:3}#soundBtn{order:4}#setBtn{order:5}#aboutTop{order:6}
 @media (max-width:760px){.tmenu #crystalBtn{order:1}.tmenu #eyeMBtn{order:2}.tmenu #soundBtn{order:3}}
+#gl{bottom:auto!important;right:auto!important}
 </style>
 </head>
 <body class="overlook">
@@ -1301,7 +1302,7 @@ const deg=Math.PI/180;
 function lodBase(){const m=MODES[cur].p;if(source==='camera')return 0;const span=lensOn()?2*U.uR.value:W;
  if(m.wide){const tpd=CUBE/FACE_FOV,ppd=span/m.hfov;return Math.max(0,Math.log2(tpd/ppd));}
  if(lensOn()){const s=U.uRectScale.value;return Math.max(0,Math.log2(s.x*W/span));}return 0;}
-function resize(){renderer.setSize(innerWidth,innerHeight,false);const v=new THREE.Vector2();renderer.getDrawingBufferSize(v);W=v.x;Hh=v.y;
+function resize(){renderer.setSize(innerWidth,innerHeight,true);const v=new THREE.Vector2();renderer.getDrawingBufferSize(v);W=v.x;Hh=v.y;
  [rtA,rtH].forEach(r=>{r.depthTexture.dispose();r.dispose();});rtA=mkRT(W,Hh);rtH=mkRT(W,Hh);U.tA.value=rtA.texture;U.tH.value=rtH.texture;U.tD.value=rtA.depthTexture;U.uRes.value.set(W,Hh);[camH,camA].forEach(c=>{c.aspect=W/Hh;c.updateProjectionMatrix();});
  const A=W/Hh;U.uR.value=(ringBox().ri-6)*pr;
  if(!cFollow){cTarget.set(homeX(),Hh*homeY());cPos.copy(cTarget);}
