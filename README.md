@@ -13,10 +13,15 @@ Even you, reading this right now, may not see what I see. Every pair of eyes is 
 | | |
 |---|---|
 | ![Choose how to look](docs/screenshots/02-choose.jpg) | **Choose how to look.** Click the scope and pick a mode: **Eye-tracked** (webcam; the lens follows your gaze), **Real-world AR** (phone only; the back camera becomes the world), or continue without a camera. |
-| ![Looking through the scope](docs/screenshots/03-scope-human.jpg) | **Look through the scope.** Drag the colour wheel, or turn the ring around the lens, to switch eyes. Switch between **Human eyes** and **Animals** below the wheel. The gold pointer marks the current eye. |
-| ![Info card, page 1](docs/screenshots/05-info-1.jpg) | **Info.** A round card the size of the lens: field of view, acuity, colour, motion and the visible spectrum. |
-| ![Info card, page 2](docs/screenshots/06-info-2.jpg) | **What we can't show.** Tap, or swipe, for the second card: what this simulation cannot show, the human baseline included. |
-| ![About](docs/screenshots/07-about.jpg) | **About.** Five stacked round cards: the idea, its limits, what we can do, and credits. Tap the right side for the next card, the left side for the previous one. |
+| ![Looking through the scope](docs/screenshots/03-scope-human.jpg) | **Look through the scope.** Drag the colour wheel, or turn the ring around the lens, to switch eyes. Switch between **Human eyes** and **Animals** below the wheel. The gold pointer marks the current eye. In eye-tracked mode, **hold a blink** to move to the next eye, hands free. |
+| ![Info card, page 1](docs/screenshots/05-info-1.jpg) | **Info.** A round glass card over the whole scope: field of view, acuity, colour, motion and the visible spectrum. On a phone it splits into three cards. |
+| ![Info card, page 2](docs/screenshots/06-info-2.jpg) | **What we can't show.** Tap or swipe (right for next, left for previous) for the second card: what this simulation cannot show, the human baseline included, with its sources. |
+| ![About](docs/screenshots/07-about.jpg) | **About.** Five stacked round cards: the opening thought, the idea, its limits, what we can do, and credits. Tap or swipe right for the next card, left for the previous one. Open it from the cover, or from the eye icon at the top right. |
+| ![Sources page](docs/screenshots/09-sources.jpg) | **Sources.** A page of its own with every figure's source, vision and hearing. One swipe moves one section; long tables scroll inside their card first. |
+
+### Take a photo
+
+Tap the circle in the middle of the colour wheel (the eye you are looking through) to take a photo of the lens. A preview opens first, with the eye's name; choose **Save** or **Discard**. On a phone, Save opens the share sheet so the photo can go straight to Photos.
 
 ### Three of the 30 views
 
@@ -41,6 +46,7 @@ Even you, reading this right now, may not see what I see. Every pair of eyes is 
 
 - **Before you look:** a soft, slow chord pad and the sea.
 - **Inside the scope:** no music, only the environment, heard through each eye's ears. A shared soundscape (sea, distant voices, birds, ultrasound, low vibration) is filtered by that animal's hearing range: an owl hears the distant voices clearly, a snake hears only low rumbles and ground vibration, a bat hears ultrasound (pitched down so you can hear it), a honeybee feels the waggle-dance pulses, and a newborn hears the world muffled.
+- **AR mode** is silent, so the real world around you stays the soundtrack.
 - All sound is synthesised in the browser; there are no recordings.
 
 ## Honesty about limits
@@ -59,13 +65,22 @@ It is a single `index.html` (Three.js r128 and MediaPipe Face Landmarker from CD
 
 Video from the camera is processed on the device and never uploaded.
 
+## Controls at a glance
+
+| | Desktop | Phone |
+|---|---|---|
+| Switch eyes | Drag the wheel or the ring, arrow keys, or hold a blink (eye-tracked) | Swipe the wheel or the ring |
+| Take a photo | Click the centre circle | Tap the centre circle |
+| Info / About | Info under the name; eye icon at the top right | Same; About also sits first in the settings menu |
+| Lens, sound, eye tracking | Icons at the top right | Settings menu |
+
 ## Accessibility and safety
 
 Some views show moving light patterns (migraine aura, bat). The piece respects the system "reduce motion" setting. Buttons, cards and the wheel work with the keyboard (arrow keys, Esc).
 
 ## Credits
 
-Created by **Ying-Ju Chen**, built with Claude (Anthropic). © 2026 Ying-Ju Chen. All rights reserved.
+Created by **[Ying-Ju Chen](https://chenyingju.com)**, built with Claude (Anthropic). © 2026 Ying-Ju Chen. All rights reserved.
 
 The idea grew from phenomenology, and one simple thought: what we see is not simply what is there.
 

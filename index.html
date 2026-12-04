@@ -1739,7 +1739,7 @@ resize();applyMode(0);updateHint();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(blinkState==='closing'){blink+=dt/.13;if(blink>=1){blink=1;if(Intro.state==='enter')finishEnter();if(pending!==null){applyMode(pending);pending=null;}blinkState='opening';}}
  else if(blinkState==='opening'){blink-=dt/(Intro.justEntered?.7:.26);if(blink<=0){blink=0;blinkState='idle';
-  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow'&&!Eye.active())centerHint('Drag to switch eyes<br>Tap the centre circle to take a photo',6500);}}}
+  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow')centerHint(Eye.active()?'Hold a blink to switch eyes<br>Tap the centre circle to take a photo':'Drag to switch eyes<br>Tap the centre circle to take a photo',6500);}}}
  U.uBlink.value=blink*blink*(3-2*blink);
  ts+=(MODES[cur].p.ts-ts)*Math.min(1,dt*4);simT+=dt*ts;animate(simT,dt*ts);
  const m=MODES[cur].p,inside=Intro.state==='done';
