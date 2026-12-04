@@ -434,6 +434,9 @@ body.overlook .aboutBtn{display:none!important}
 .icta .ilink{color:#c9a46a!important;text-shadow:none!important;transition:color .2s}
 .icta .ilink:hover{color:#fff!important}
 .icta .ilink{font-size:15.5px!important}
+.ibox .ilink{margin-top:2px!important;align-self:center;border:0;background:none;color:#c9a46a;font:500 15.5px/1 var(--body);letter-spacing:.08em;padding:8px 6px;cursor:pointer;pointer-events:auto;text-shadow:none;transition:color .2s}
+.ibox .ilink:hover{color:#fff}
+.ibox .ilink:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 </style>
 </head>
 <body class="overlook">
@@ -516,8 +519,9 @@ body.overlook .aboutBtn{display:none!important}
   <div class="ibox">
     <div class="eyebrow">Eyescapes</div>
     <h2>What you see is only your version of the world.</h2>
+    <button class="ilink" id="aboutBtn2" type="button" aria-haspopup="dialog">About</button>
     <div class="icta"><button class="ibtn" id="enterBtn" type="button">Click the scope to start</button>
-      <button class="arlink" id="arBtn" type="button"><svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><line x1="10.5" y1="18.4" x2="13.5" y2="18.4"/></svg>AR on your phone</button><button class="ilink" id="aboutBtn2" type="button" aria-haspopup="dialog">About</button></div>
+      <button class="arlink" id="arBtn" type="button"><svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><line x1="10.5" y1="18.4" x2="13.5" y2="18.4"/></svg>AR on your phone</button></div>
   </div>
 </section>
 <button class="scopeMark" id="scopeMark" type="button" aria-label="Look through the scope"></button>
@@ -1526,8 +1530,8 @@ $('srcBtn').onclick=run(async()=>{if(source==='camera'){setSource('meadow');retu
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!gate.hidden)gateDone();});
 let chintT=0;function centerHint(html,ms){const h=$('chint');h.innerHTML=html;const bx=ringBox();h.style.top=bx.y+'px';h.style.left=bx.x+'px';requestAnimationFrame(()=>h.classList.add('on'));clearTimeout(chintT);chintT=setTimeout(()=>h.classList.remove('on'),ms||6000);}
 let ctaDy=0;function placeCta(eyeY){const c=document.querySelector('.icta'),h2=document.querySelector('.intro h2');if(!c||!h2||$('intro').hidden)return;
- const hb=h2.getBoundingClientRect().bottom,r=c.getBoundingClientRect(),nat=r.top-ctaDy,scopeTop=eyeY-innerHeight*.07;
- let want=hb+Math.max(18,(scopeTop-hb-r.height)*.28);const dy=Math.round(want-nat);if(Math.abs(dy-ctaDy)>1){ctaDy=dy;c.style.transform='translateY('+dy+'px)';}}
+ const ab=document.getElementById('aboutBtn2'),hb=(ab?ab:h2).getBoundingClientRect().bottom,r=c.getBoundingClientRect(),nat=r.top-ctaDy,scopeTop=eyeY-innerHeight*.07;
+ let want=(hb+scopeTop)/2-r.height/2;want=Math.max(want,hb+18);const dy=Math.round(want-nat);if(Math.abs(dy-ctaDy)>1){ctaDy=dy;c.style.transform='translateY('+dy+'px)';}}
 function setCover(on){for(const o of coverHide)o.visible=!on;scope.visible=on;}
 setCover(true);
 function enterScope(){if(Intro.state!=='intro')return;autoSound();Intro.state='ask';$('intro').classList.add('leaving');mark.hidden=true;document.body.classList.add('asking');setTimeout(()=>{if(Intro.state==='ask')openGate(true);},380);}
