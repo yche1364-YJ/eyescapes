@@ -479,6 +479,23 @@ body.overlook .aboutBtn{display:none!important}
 #crystalBtn{order:1}#gateBtn{order:2}#srcBtn,#flipBtn{order:3}#soundBtn{order:4}#setBtn{order:5}#aboutTop{order:6}
 @media (max-width:760px){.tmenu #crystalBtn{order:1}.tmenu #eyeMBtn{order:2}.tmenu #soundBtn{order:3}}
 #gl{bottom:auto!important;right:auto!important}
+.concept{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 28px;pointer-events:auto}
+.concept .cbox{max-width:880px;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-9vh}
+.concept .cl{margin:0;color:#fff;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(24px,3.4vw,44px);line-height:1.22;letter-spacing:-.005em;text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.3);opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.concept .cl+.cl{margin-top:.55em}
+.concept .cl:nth-child(2){transition-delay:.9s}.concept .cl:nth-child(3){transition-delay:1.8s}
+.concept .ilink{margin-top:clamp(26px,4.5vh,48px);border:0;background:none;color:#c9a46a;font:500 15.5px/1 var(--body);letter-spacing:.08em;padding:8px 6px;cursor:pointer;opacity:0;transition:opacity 1s ease 2.6s,color .2s}
+.concept .ilink:hover{color:#fff}
+.concept .cgo{margin-top:clamp(40px,9vh,110px);border:0;background:none;color:rgba(255,255,255,.85);font:500 17px/1.2 var(--body);letter-spacing:.06em;padding:10px 6px;cursor:pointer;opacity:0;transition:opacity 1s ease 2.8s}
+.concept.on .cl{opacity:1;transform:none}
+.concept.on .ilink{opacity:1}
+.concept.on .cgo{opacity:1;animation:breathe 2.8s ease-in-out 3.8s infinite}
+.concept.out .cl,.concept.out .ilink,.concept.out .cgo{opacity:0!important;transform:translateY(-8px);transition:opacity .6s ease,transform .6s ease!important;transition-delay:0s!important;animation:none}
+.concept button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+body.aboutOpen .concept{opacity:0;pointer-events:none;transition:opacity .4s}
+.concept{transition:opacity .5s}
+@media (max-width:760px){.concept .cbox{margin-top:-14vh}.concept .cl{font-size:clamp(23px,6.6vw,30px)}}
+@media (prefers-reduced-motion:reduce){.concept .cl,.concept .ilink,.concept .cgo{transition:opacity .4s!important;transition-delay:0s!important;transform:none}.concept.on .cgo{animation:none}}
 </style>
 </head>
 <body class="overlook">
@@ -567,6 +584,7 @@ body.overlook .aboutBtn{display:none!important}
       <button class="arlink" id="arBtn" type="button"><svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><line x1="10.5" y1="18.4" x2="13.5" y2="18.4"/></svg>AR on your phone</button></div>
   </div>
 </section>
+<section class="concept" id="concept" hidden aria-label="The idea"><div class="cbox"><p class="cl">We can never see the world through someone else&rsquo;s&nbsp;eyes.</p><p class="cl">All we can see is the&nbsp;difference.</p><p class="cl">May we be kind to one another across&nbsp;it.</p><button class="ilink" id="aboutBtn3" type="button" aria-haspopup="dialog">About</button><button class="cgo" id="conceptGo" type="button">Click to continue</button></div></section>
 <button class="scopeMark" id="scopeMark" type="button" aria-label="Look through the scope"></button>
 
 <div class="chint" id="chint" aria-live="polite"></div>
@@ -1555,6 +1573,11 @@ $(mobile?'optAR':'optEyes').classList.add('is-rec');$(mobile?'recAR':'recEyes').
 $('optEyes').onclick=()=>{gateDone();run(startEyes)();};
 $('optAR').onclick=()=>{gateDone();run(startAR)();};
 function openGate(first){gate.hidden=false;gate.classList.toggle('first',!!first);requestAnimationFrame(()=>gate.classList.add('on'));$(mobile?'optAR':'optEyes').focus({preventScroll:true});}
+function openConcept(){const c=$('concept');window.__conceptSeen=true;if(mobile)$('conceptGo').textContent='Tap to continue';c.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));setTimeout(()=>{if(!c.hidden)$('conceptGo').focus({preventScroll:true});},2600);}
+function conceptDone(){const c=$('concept');if(c.hidden||c.classList.contains('out'))return;c.classList.add('out');setTimeout(()=>{c.classList.remove('on','out');c.hidden=true;if(Intro.state==='ask')openGate(true);},700);}
+$('concept').addEventListener('click',e=>{if(e.target.closest('#aboutBtn3'))return;conceptDone();});
+$('aboutBtn3').addEventListener('click',e=>{e.stopPropagation();openAbout();});
+addEventListener('keydown',e=>{if($('concept').hidden||!$('about').hidden)return;if(e.key==='Enter'||e.key===' '||e.key==='Escape'){if(document.activeElement&&document.activeElement.id==='aboutBtn3')return;e.preventDefault();conceptDone();}});
 function gateDone(){gate.classList.remove('on','first');gate.hidden=true;beginZoom();}
 $('skipBtn').onclick=gateDone;
 ['optEyes','optAR'].forEach((id,k)=>{const el=$(id);el.addEventListener('pointerenter',()=>{if(!el.disabled)Sound.ping(k===1);});el.addEventListener('focus',()=>{if(!el.disabled&&el.matches(':focus-visible'))Sound.ping(k===1);});});
@@ -1580,7 +1603,7 @@ let ctaDy=0;function placeCta(eyeY){const c=document.querySelector('.icta'),h2=d
  let want=(hb+scopeTop)/2-r.height/2;want=Math.max(want,hb+18);const dy=Math.round(want-nat);if(Math.abs(dy-ctaDy)>1){ctaDy=dy;c.style.transform='translateY('+dy+'px)';}}
 function setCover(on){for(const o of coverHide)o.visible=!on;scope.visible=on;}
 setCover(true);
-function enterScope(){if(Intro.state!=='intro')return;autoSound();Intro.state='ask';$('intro').classList.add('leaving');mark.hidden=true;document.body.classList.add('asking');setTimeout(()=>{if(Intro.state==='ask')openGate(true);},380);}
+function enterScope(){if(Intro.state!=='intro')return;autoSound();Intro.state='ask';$('intro').classList.add('leaving');mark.hidden=true;document.body.classList.add('asking');setTimeout(()=>{if(Intro.state!=='ask')return;if(window.__conceptSeen)openGate(true);else openConcept();},window.__conceptSeen?380:650);}
 function beginZoom(){if(Intro.state!=='ask')return;Sound.phase('inside');document.body.classList.remove('asking');Intro.state='enter';Intro.t=0;Intro.closed=false;Intro.dur=calmMQ.matches?.8:2.4;
  $('intro').classList.add('leaving');mark.hidden=true;}
 function leaveCover(){Intro.state='done';camA.position.copy(P1);camH.position.copy(P1);pitch=homePitch();yaw=0;setCover(false);
