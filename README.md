@@ -5,9 +5,9 @@
 **[Experience it live → yche1364-yj.github.io/eyescapes](https://yche1364-yj.github.io/eyescapes/)**  
 Works in a desktop or phone browser. Looking *through your eyes* needs a camera; looking *through the camera* needs a phone.
 
-[![A 40-second walkthrough: the cover, choosing how to look, the scope, switching to an eagle, a honeybee, a pit viper and an owl, the Info cards and About](docs/video/eyescapes-walkthrough.gif)](docs/video/eyescapes-walkthrough.mp4)
+[![A 45-second walkthrough: the cover, the three lines before you look, choosing how to look, the scope, switching to an eagle, a honeybee, a pit viper and an owl, the Info cards and About](docs/video/eyescapes-walkthrough.gif)](docs/video/eyescapes-walkthrough.mp4)
 
-*A silent 40-second walkthrough without a camera ([MP4](docs/video/eyescapes-walkthrough.mp4)). Eye tracking, AR and sound are best seen live.*
+*A silent 45-second walkthrough without a camera ([MP4](docs/video/eyescapes-walkthrough.mp4)). Eye tracking, AR and sound are best seen live.*
 
 Eyescapes is a web piece about seeing. You stand on a seaside overlook, step up to a viewing scope, and look out to sea through the eyes of 15 animals and 15 human eye conditions, and hear it through their ears. It is the same world each time; only what you can perceive changes.
 
