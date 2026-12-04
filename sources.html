@@ -21,19 +21,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   radial-gradient(ellipse 30% 12% at 82% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),
   radial-gradient(ellipse 50% 40% at 60% 55%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
   linear-gradient(180deg,#5d86c4 0%,#86a9da 36%,#bcd3ec 60%,#e3ecf5 72%,#b4cadb 80%,#7d9fba 100%)}
-a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(20,33,58,.3)}
-a:hover{border-color:var(--ink)}
+a{color:#c9a46a;text-decoration:none;border-bottom:1px solid rgba(201,164,106,.5);transition:color .2s,border-color .2s}
+a:hover{color:#a8823f;border-color:#a8823f}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 .top,.foot{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;padding:0 24px}
 .top{top:0;height:calc(var(--hh) + var(--st));padding-top:var(--st);justify-content:space-between;background:linear-gradient(180deg,rgba(84,124,188,.7),rgba(96,136,198,.45))}
 .foot{bottom:0;height:calc(var(--fh) + var(--sb));padding-bottom:var(--sb);gap:8px 24px;font-size:12.5px;color:#fff;text-shadow:0 1px 6px rgba(20,33,58,.25);background:linear-gradient(180deg,rgba(150,180,204,.45),rgba(125,159,186,.7));flex-wrap:wrap;justify-content:center}
 .foot a{color:#fff;border-color:rgba(255,255,255,.5)}
-.foot a:hover{border-color:#fff}
-.foot a.fname{color:#f1d59c;border-color:rgba(241,213,156,.6)}.foot a.fname:hover{color:#fff;border-color:#fff}
+.foot a:hover,.foot a.fname:hover{color:#c9a46a;border-color:#c9a46a}
 .top .brand{font:italic 500 24px/1 var(--display);border:0;color:#fff;text-shadow:0 1px 10px rgba(20,33,58,.25)}
 .top .brand span{opacity:.75}
 .top .back{font-size:14px;color:#fff;border:0;letter-spacing:.04em;text-shadow:0 1px 10px rgba(20,33,58,.3)}
-.top .back:hover{opacity:.8}
+.top .back{transition:color .2s}.top .back:hover{color:#c9a46a}
 .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:10px}
 .dot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:transparent;transition:background .3s,transform .3s}
 .dot.on{background:#fff;transform:scale(1.25)}
