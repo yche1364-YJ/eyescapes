@@ -464,6 +464,12 @@ body.overlook .aboutBtn{display:none!important}
  .tmenu .ib[aria-pressed="true"]::after{border-color:rgba(255,255,255,.85);background:radial-gradient(circle 8px at 27px 50%,#141922 96%,transparent 100%),rgba(255,255,255,.88)}
  .tmenu .ib[aria-pressed="false"] .tl,.tmenu .ib[aria-pressed="false"] svg{opacity:.6}
 }
+@media (max-width:760px){
+ .tmenu #flipBtn::after{content:"Flip";flex:none;margin-left:12px;height:26px;padding:0 12px 0 30px;border-radius:999px;display:inline-flex;align-items:center;font:500 12.5px/1 var(--body);letter-spacing:.04em;color:#fff;border:1px solid rgba(255,255,255,.45);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 0 1 13.2-4.9M19.5 12a7.5 7.5 0 0 1-13.2 4.9'/%3E%3Cpath d='M18 3.5v4h-4M6 20.5v-4h4'/%3E%3C/svg%3E") 10px 50%/15px no-repeat,rgba(255,255,255,.12);transition:background-color .2s}
+ .tmenu #flipBtn:active::after{background-color:rgba(255,255,255,.26)}
+ .tmenu #flipBtn .tl{flex:1;text-align:left;white-space:nowrap}
+ .tmenu #flipBtn{order:10}
+}
 </style>
 </head>
 <body class="overlook">
