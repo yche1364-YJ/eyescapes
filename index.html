@@ -402,7 +402,13 @@ body.overlook .aboutBtn{display:none!important}
 #enterBtn:hover{animation-play-state:paused;opacity:1}
 @keyframes breathe{0%,100%{opacity:.4}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#enterBtn{animation:none}}
-.icta .ilink{margin-top:6px!important}
+.icta .ilink{margin-top:clamp(28px,6vh,56px)!important}
+@media (max-width:760px){.eyehud{left:16px!important;right:auto!important;top:calc(78px + env(safe-area-inset-top,0px))!important;width:148px!important;padding:8px!important}.eyehud .row{flex-direction:row!important;gap:4px!important}.eyehud .row .tbtn{flex:1 1 0!important;min-width:0;font-size:10px;padding:7px 2px!important;letter-spacing:0}}
+.eyehud{cursor:pointer;transition:width .25s ease,padding .25s ease}
+.eyehud.mini{width:64px!important;padding:5px!important;gap:4px!important}
+.eyehud.mini .st span,.eyehud.mini .blinkbar,.eyehud.mini .row{display:none!important}
+.eyehud.mini .st{min-height:0;justify-content:center}
+.eyehud.mini canvas{border-radius:6px}
 </style>
 </head>
 <body class="overlook">
@@ -1494,7 +1500,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!gate.hidden)gateDone();});
 let chintT=0;function centerHint(html,ms){const h=$('chint');h.innerHTML=html;const bx=ringBox();h.style.top=bx.y+'px';h.style.left=bx.x+'px';requestAnimationFrame(()=>h.classList.add('on'));clearTimeout(chintT);chintT=setTimeout(()=>h.classList.remove('on'),ms||6000);}
 let ctaDy=0;function placeCta(eyeY){const c=document.querySelector('.icta'),h2=document.querySelector('.intro h2');if(!c||!h2||$('intro').hidden)return;
  const hb=h2.getBoundingClientRect().bottom,r=c.getBoundingClientRect(),nat=r.top-ctaDy,scopeTop=eyeY-innerHeight*.07;
- let want=(hb+scopeTop)/2-r.height/2;want=Math.max(want,hb+18);const dy=Math.round(want-nat);if(Math.abs(dy-ctaDy)>1){ctaDy=dy;c.style.transform='translateY('+dy+'px)';}}
+ let want=hb+Math.max(18,(scopeTop-hb-r.height)*.28);const dy=Math.round(want-nat);if(Math.abs(dy-ctaDy)>1){ctaDy=dy;c.style.transform='translateY('+dy+'px)';}}
 function setCover(on){for(const o of coverHide)o.visible=!on;scope.visible=on;}
 setCover(true);
 function enterScope(){if(Intro.state!=='intro')return;autoSound();Intro.state='ask';$('intro').classList.add('leaving');mark.hidden=true;document.body.classList.add('asking');setTimeout(()=>{if(Intro.state==='ask')openGate(true);},380);}
@@ -1553,6 +1559,7 @@ function noOrphan(el){if(!el)return;const w=document.createTreeWalker(el,NodeFil
  const t=last.nodeValue.replace(/\s+$/,''),i=t.lastIndexOf(' ');if(i>0)last.nodeValue=t.slice(0,i)+'\u00a0'+t.slice(i+1)+last.nodeValue.slice(t.length);}
 document.querySelectorAll('.apage p,.apage h2').forEach(noOrphan);
 $('homeLink').onclick=()=>{if(Intro.state==='done')startIntro();};
+$('eyehud').addEventListener('click',e=>{if(e.target.closest('button'))return;$('eyehud').classList.toggle('mini');});
 $('enterBtn').onclick=enterScope;mark.onclick=enterScope;$('backBtn').onclick=startIntro;
 $('arBtn').onclick=()=>{if(Intro.state!=='intro')return;autoSound();Sound.phase('inside');leaveCover();run(startAR)();};
 if(mobile)$('enterBtn').textContent='Tap the scope to start';
