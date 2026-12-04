@@ -817,7 +817,8 @@ sunM.position.copy(SUN).multiplyScalar(4600);reg(sunM,1);scene.add(sunM);
 /* clouds: soft billboards far away */
 {const cv=document.createElement('canvas');cv.width=256;cv.height=128;const x=cv.getContext('2d');
  for(let k=0;k<10;k++){const cx=R(50,206),cy=R(54,84),r=R(24,48);const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,128);}
- const tex=new THREE.CanvasTexture(cv);
+ const id=x.getImageData(0,0,256,128).data,px=new Uint8Array(256*128*4);for(let yy=0;yy<128;yy++)for(let xx=0;xx<256;xx++){const si=((127-yy)*256+xx)*4,di=(yy*256+xx)*4;px[di]=px[di+1]=px[di+2]=255;px[di+3]=id[si+3];}
+ const tex=new THREE.DataTexture(px,256,128,THREE.RGBAFormat);tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.needsUpdate=true;
  const mk=c=>new THREE.MeshBasicMaterial({map:tex,color:c,transparent:true,depthWrite:false,fog:false});
  const mN=mk(0xffffff),mU=mk(0xe6e0ff),mH=mk(0x0b0b0b);const geo=new THREE.PlaneGeometry(1,.5);
  for(let i=0;i<16;i++){const a=-Math.PI/2+R(-1.7,1.7)+(rnd()<.3?Math.PI:0),r=R(1900,3700),y=R(240,950);
