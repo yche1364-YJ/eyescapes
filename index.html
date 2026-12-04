@@ -443,6 +443,16 @@ body.overlook .aboutBtn{display:none!important}
 .apage[data-i="4"] .alinks{margin-top:28px!important}
 #card .cpage,.apage{background:radial-gradient(circle at 50% 30%,rgba(30,36,50,.46),rgba(12,15,22,.58) 72%)!important;backdrop-filter:blur(22px) saturate(1.2)!important;-webkit-backdrop-filter:blur(22px) saturate(1.2)!important}
 #card .cpage.back,#card .cpage.back2,.apage:not([data-pos="0"]){background:rgba(14,17,25,.22)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.shotv{background:rgba(6,9,14,.62)!important;backdrop-filter:blur(10px) saturate(.9);-webkit-backdrop-filter:blur(10px) saturate(.9)}
+.shotv .sclose{display:none!important}
+.shotv .sacts{gap:14px!important}
+.shotv .ssave,.shotv .sdis{min-width:118px;padding:12px 26px!important;border-radius:999px!important;font:500 15px/1 var(--body)!important;letter-spacing:.06em;text-shadow:none!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s,border-color .2s,color .2s,transform .2s!important;opacity:1!important}
+.shotv .ssave{color:#f3dcae!important;background:rgba(201,164,106,.24)!important;border:1px solid rgba(201,164,106,.85)!important;box-shadow:inset 0 1px 0 rgba(255,236,200,.25)}
+.shotv .ssave:hover{background:rgba(201,164,106,.4)!important;color:#fff!important}
+.shotv .sdis{color:rgba(238,240,246,.85)!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.shotv .sdis:hover{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+.shotv .ssave:active,.shotv .sdis:active{transform:scale(.97)}
+.shotv button:focus-visible{border-radius:999px!important;outline-offset:3px!important}
 </style>
 </head>
 <body class="overlook">
@@ -503,7 +513,7 @@ body.overlook .aboutBtn{display:none!important}
 <section class="eyehud panel" id="eyehud" hidden aria-label="Eye tracking">
   <canvas id="eyecv" width="192" height="144" aria-label="Your camera, with tracked eyes marked"></canvas>
   <div class="st"><i id="eyeDot"></i><span id="eyeSt">Starting camera…</span></div>
-  <div class="blinkbar">Hold a blink to switch<span><b id="blinkFill"></b></span></div>
+  <div class="blinkbar">Blink slowly, both eyes, to switch<span><b id="blinkFill"></b></span></div>
   <div class="row"><button class="tbtn" id="recBtn" title="Re-measure the centre only">Recenter</button><button class="tbtn" id="calBtn" title="Run the 5-dot calibration again">Calibrate</button><button class="tbtn" id="stopBtn">Stop</button></div>
 </section>
 
@@ -1739,7 +1749,7 @@ resize();applyMode(0);updateHint();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(blinkState==='closing'){blink+=dt/.13;if(blink>=1){blink=1;if(Intro.state==='enter')finishEnter();if(pending!==null){applyMode(pending);pending=null;}blinkState='opening';}}
  else if(blinkState==='opening'){blink-=dt/(Intro.justEntered?.7:.26);if(blink<=0){blink=0;blinkState='idle';
-  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow')centerHint(Eye.active()?'Hold a blink to switch eyes<br>Tap the centre circle to take a photo':'Drag to switch eyes<br>Tap the centre circle to take a photo',6500);}}}
+  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow')centerHint(Eye.active()?'Drag, or blink slowly, to switch eyes<br>Tap the centre circle to take a photo':'Drag to switch eyes<br>Tap the centre circle to take a photo',6500);}}}
  U.uBlink.value=blink*blink*(3-2*blink);
  ts+=(MODES[cur].p.ts-ts)*Math.min(1,dt*4);simT+=dt*ts;animate(simT,dt*ts);
  const m=MODES[cur].p,inside=Intro.state==='done';

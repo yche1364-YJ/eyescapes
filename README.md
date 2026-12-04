@@ -13,7 +13,7 @@ Even you, reading this right now, may not see what I see. Every pair of eyes is 
 | | |
 |---|---|
 | ![Choose how to look](docs/screenshots/02-choose.jpg) | **Choose how to look.** Click the scope and pick a mode: **Eye-tracked** (webcam; the lens follows your gaze), **Real-world AR** (phone only; the back camera becomes the world), or continue without a camera. |
-| ![Looking through the scope](docs/screenshots/03-scope-human.jpg) | **Look through the scope.** Drag the colour wheel, or turn the ring around the lens, to switch eyes. Switch between **Human eyes** and **Animals** below the wheel. The gold pointer marks the current eye. In eye-tracked mode, **hold a blink** to move to the next eye, hands free. |
+| ![Looking through the scope](docs/screenshots/03-scope-human.jpg) | **Look through the scope.** Drag the colour wheel, or turn the ring around the lens, to switch eyes. Switch between **Human eyes** and **Animals** below the wheel. The gold pointer marks the current eye. In eye-tracked mode, drag or **blink slowly with both eyes** (a quick blink or a squint will not count) to move to the next eye, hands free. |
 | ![Info card, page 1](docs/screenshots/05-info-1.jpg) | **Info.** A round glass card over the whole scope: field of view, acuity, colour, motion and the visible spectrum. On a phone it splits into three cards. |
 | ![Info card, page 2](docs/screenshots/06-info-2.jpg) | **What we can't show.** Tap or swipe (right for next, left for previous) for the second card: what this simulation cannot show, the human baseline included, with its sources. |
 | ![About](docs/screenshots/07-about.jpg) | **About.** Five stacked round cards: the opening thought, the idea, its limits, what we can do, and credits. Tap or swipe right for the next card, left for the previous one. Open it from the cover, or from the eye icon at the top right. |
@@ -59,7 +59,7 @@ Where every figure comes from, vision and hearing: [Sources page](https://yche13
 
 | | Desktop | Phone |
 |---|---|---|
-| Switch eyes | Drag the wheel or the ring, arrow keys, or hold a blink (eye-tracked) | Swipe the wheel or the ring |
+| Switch eyes | Drag the wheel or the ring, arrow keys, or blink slowly with both eyes (eye-tracked) | Swipe the wheel or the ring |
 | Take a photo | Click the centre circle | Tap the centre circle |
 | Info / About | Info under the name; eye icon at the top right | Same; About also sits first in the settings menu |
 | Lens, sound, eye tracking | Icons at the top right | Settings menu |
