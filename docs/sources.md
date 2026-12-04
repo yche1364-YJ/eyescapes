@@ -73,6 +73,28 @@ Checked December 2026.
 </tbody>
 </table>
 
+## Hearing (sound design)
+
+Inside the scope, every view hears the same seaside through that animal's hearing range. Ultrasound is pitched down so a person can hear it; this is a translation, like the colours chosen for ultraviolet.
+
+| Who | Hearing used in the piece | Source |
+|---|---|---|
+| Human | About 20 Hz–20 kHz | Heffner & Heffner (2007), "Hearing ranges of laboratory animals", *JAALAS* 46(1) |
+| Newborn | Thresholds 17–27 dB above adults; weaker high frequencies (immature middle ear) | Werner & colleagues, [PMC3523360](https://pmc.ncbi.nlm.nih.gov/articles/PMC3523360); [PMC1975821](https://pmc.ncbi.nlm.nih.gov/articles/PMC1975821/); Sininger et al. (1997), *Hearing Research* 104:27–38 |
+| Cat | 48 Hz–85 kHz | Heffner & Heffner (1985), *Hearing Research* 19:85–88 |
+| Dog | About 67 Hz–45 kHz | Heffner (1983), *Behavioral Neuroscience* 97:310–318 |
+| Horse | About 55 Hz–33.5 kHz | Heffner & Heffner (1983), *Behavioral Neuroscience* 97:299–309 |
+| Goat | About 78 Hz–37 kHz | Heffner & Heffner (1990), *Hearing Research* 48:231–240 |
+| Owl (barn owl) | About 200 Hz–12 kHz, far more sensitive than most birds | Dyson, Klump & Gauger (1998), *J Comp Physiol A*; BTO, "Owl hearing" |
+| Eagle, robin | Typical bird range, best around 1–4 kHz | General avian hearing data |
+| Bat | Poor below ~2 kHz, hearing into the ultrasonic | [PLOS ONE table, pone.0110832](https://pmc.ncbi.nlm.nih.gov/articles/PMC4212972/table/pone-0110832-t002) |
+| Pit viper (snakes) | Below ~600 Hz; most sensitive 80–160 Hz; ground vibration | Christensen et al. (2012), *J Exp Biol* 215:331–342; Zdenek et al. (2023), *PLOS ONE* |
+| Chameleon | Best around 200–600 Hz; poorest hearing of lizards | Wever, "The ear of the chameleon", *J Exp Zool* |
+| Jumping spider | Responds to 80–380 Hz from more than 3 m away | Shamble et al. (2016), *Current Biology* 26:2913–2920 |
+| Honeybee | Near-field sound via Johnston's organ; waggle-dance pulses ~265 Hz, ~30 per second | Tsujiuchi et al. (2007), *PLOS ONE* 2:e234 |
+| Housefly, dragonfly | No eardrums; near-field air movement or body mechanoreceptors only | Göpfert & Hennig (2016), *Annual Review of Entomology*; Olberg & Hamlin (Union College) |
+| Mantis shrimp | Underwater; its own "rumble" at 20–60 Hz | Patek & Caldwell (2006), *Marine and Freshwater Behaviour and Physiology* 39:99–111 |
+
 ## Across all views
 
 - **Flicker fusion across 237 species:** Haarlem & Healy (2026), *Nature Ecology & Evolution*; [Trinity College Dublin news](https://www.tcd.ie/news_events/articles/2026/some-animals-see-the-world-more-quickly-than-others/). Earlier dataset: Healy et al. (2013), *Animal Behaviour* 86:685–696.
