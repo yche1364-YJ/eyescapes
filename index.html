@@ -513,7 +513,7 @@ body.overlook .aboutBtn{display:none!important}
 <section class="eyehud panel" id="eyehud" hidden aria-label="Eye tracking">
   <canvas id="eyecv" width="192" height="144" aria-label="Your camera, with tracked eyes marked"></canvas>
   <div class="st"><i id="eyeDot"></i><span id="eyeSt">Starting camera…</span></div>
-  <div class="blinkbar">Blink slowly, both eyes, to switch<span><b id="blinkFill"></b></span></div>
+  <div class="blinkbar">Slow blink to switch<span><b id="blinkFill"></b></span></div>
   <div class="row"><button class="tbtn" id="recBtn" title="Re-measure the centre only">Recenter</button><button class="tbtn" id="calBtn" title="Run the 5-dot calibration again">Calibrate</button><button class="tbtn" id="stopBtn">Stop</button></div>
 </section>
 
@@ -1749,7 +1749,7 @@ resize();applyMode(0);updateHint();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(blinkState==='closing'){blink+=dt/.13;if(blink>=1){blink=1;if(Intro.state==='enter')finishEnter();if(pending!==null){applyMode(pending);pending=null;}blinkState='opening';}}
  else if(blinkState==='opening'){blink-=dt/(Intro.justEntered?.7:.26);if(blink<=0){blink=0;blinkState='idle';
-  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow')centerHint(Eye.active()?'Drag, or blink slowly, to switch eyes<br>Tap the centre circle to take a photo':'Drag to switch eyes<br>Tap the centre circle to take a photo',6500);}}}
+  if(Intro.justEntered){Intro.justEntered=false;if(source==='meadow')centerHint(Eye.active()?'Drag or slow blink to switch<br>Tap the circle for a photo':'Drag to switch<br>Tap the circle for a photo',6500);}}}
  U.uBlink.value=blink*blink*(3-2*blink);
  ts+=(MODES[cur].p.ts-ts)*Math.min(1,dt*4);simT+=dt*ts;animate(simT,dt*ts);
  const m=MODES[cur].p,inside=Intro.state==='done';
