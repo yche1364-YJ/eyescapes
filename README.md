@@ -65,7 +65,7 @@ Some views show moving light patterns (migraine aura, bat). The piece respects t
 
 ## Credits
 
-Concept and design by **Ying-Ju Chen**. Built by Claude (Anthropic).
+Created by **Ying-Ju Chen**, built with Claude (Anthropic). © 2026 Ying-Ju Chen. All rights reserved.
 
 The idea grew from phenomenology, and one simple thought: what we see is not simply what is there.
 
