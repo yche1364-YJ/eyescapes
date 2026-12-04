@@ -470,6 +470,7 @@ body.overlook .aboutBtn{display:none!important}
  .tmenu #flipBtn .tl{flex:1;text-align:left;white-space:nowrap}
  .tmenu #flipBtn{order:10}
 }
+.calib p{top:calc(50% + 56px)!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(520px,calc(100% - 48px));text-align:center!important;font-size:15px!important;line-height:1.5}
 </style>
 </head>
 <body class="overlook">
@@ -1480,7 +1481,7 @@ const Eye=(()=>{
    px[0]=-(px[1]*mean(0)+px[2]*mean(2));py[0]=-(py[1]*mean(1)+py[2]*mean(3));
    model={x:fitAxis(S,0,2,0,px),y:fitAxis(S,1,3,1,py)};}
   else{model.x[0]=-(model.x[1]*mean(0)+model.x[2]*mean(2));model.y[0]=-(model.y[1]*mean(1)+model.y[2]*mean(3));}
-  calib=null;$('calib').hidden=true;fx.reset();fy.reset();g.x=g.y=0;status('Tracking your eyes','ok');ok=true;}
+  const wasFull=calib.full;calib=null;$('calib').hidden=true;fx.reset();fy.reset();g.x=g.y=0;status('Tracking your eyes','ok');ok=true;if(wasFull)setTimeout(()=>{try{centerHint('Slow blink to switch',4500);}catch(e){}},500);}
  function draw(){const w=cv.width,h=cv.height;ctx.save();ctx.translate(w,0);ctx.scale(-1,1);
   const vw=tv.videoWidth||4,vh=tv.videoHeight||3,k=Math.max(w/vw,h/vh),dw=vw*k,dh=vh*k,ox=(w-dw)/2,oy=(h-dh)/2;
   if(tv.readyState>=2)ctx.drawImage(tv,ox,oy,dw,dh);
