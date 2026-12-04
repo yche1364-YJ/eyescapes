@@ -3,7 +3,7 @@
 **What you see is only your version of the world.**
 
 **[Experience it live → yche1364-yj.github.io/eyescapes](https://yche1364-yj.github.io/eyescapes/)**  
-Works in a desktop or phone browser. Real-world AR needs a phone; eye tracking needs a camera.
+Works in a desktop or phone browser. Looking *through your eyes* needs a camera; looking *through the camera* needs a phone.
 
 [![A 40-second walkthrough: the cover, choosing how to look, the scope, switching to an eagle, a honeybee, a pit viper and an owl, the Info cards and About](docs/video/eyescapes-walkthrough.gif)](docs/video/eyescapes-walkthrough.mp4)
 
@@ -17,11 +17,12 @@ Even you, reading this right now, may not see what I see. Every pair of eyes is 
 
 | | |
 |---|---|
-| ![Choose how to look](docs/screenshots/02-choose.jpg) | **Choose how to look.** Continue from the cover to three short lines (*We can't see through each other's eyes, only the difference. May we be kind across it.*), then tap the scope and pick a mode: **Through your eyes** (front camera; a short five-dot calibration, then the lens follows your gaze), **Through the camera** (phone only; the back camera becomes the world), or continue without a camera. |
-| ![Looking through the scope](docs/screenshots/03-scope-human.jpg) | **Look through the scope.** Drag the colour wheel, or turn the ring around the lens, to switch eyes. Switch between **Human eyes** and **Animals** below the wheel. The gold pointer marks the current eye. In eye-tracked mode, drag or **blink slowly with both eyes** (a quick blink or a squint will not count) to move to the next eye, hands free. |
+| ![The idea, before you look](docs/screenshots/02a-concept.jpg) | **Before you look.** Tap to continue from the cover, and three lines fade in: *We can't see through each other's eyes, only the difference. May we be kind across it.* About is one tap away. Then tap the scope to start. |
+| ![Choose how to look](docs/screenshots/02-choose.jpg) | **Choose how to look.** **Through your eyes**: a camera follows your gaze after a short five-dot calibration, so the lens goes where you look. **Through the camera** (phone only): the back camera brings your own surroundings into another creature's sight. Or continue without a camera. |
+| ![Looking through the scope](docs/screenshots/03-scope-human.jpg) | **Look through the scope.** Drag the colour wheel, or turn the ring around the lens, to switch eyes. Switch between **Human eyes** and **Animals** below the wheel. The gold pointer marks the current eye. Looking through your eyes, a **slow blink** with both eyes moves to the next eye, hands free (a quick blink or a squint will not count). |
 | ![Info card, page 1](docs/screenshots/05-info-1.jpg) | **Info.** A round glass card over the whole scope: field of view, acuity, colour, motion and the visible spectrum. On a phone it splits into three cards. Swipe up to close. |
 | ![Info card, page 2](docs/screenshots/06-info-2.jpg) | **What we can't show.** Tap or swipe (right for next, left for previous) for the second card: what this simulation cannot show, the human baseline included, with its sources. |
-| ![About](docs/screenshots/07-about.jpg) | **About.** Five stacked round cards: the opening thought, the idea, its limits, what we can do, and credits. Tap or swipe right for the next card, left for the previous one; swipe up to close. Open it from the cover, or from the eye icon at the top right. |
+| ![About](docs/screenshots/07-about.jpg) | **About.** Six stacked round cards: the opening thought, the idea, how we look, its limits, what we can do, and credits. Tap or swipe right for the next card, left for the previous one; swipe up to close. Open it from the cover, or from the eye icon at the top right. |
 | ![Sources page](docs/screenshots/09-sources.jpg) | **Sources.** A page of its own with every figure's source, vision and hearing. One swipe moves one section; long tables scroll inside their card first. |
 
 ### Take a photo
@@ -38,9 +39,9 @@ Tap the circle in the middle of the colour wheel (the eye you are looking throug
 
 ### On a phone
 
-| Cover | Choose | Scope | Info |
-|---|---|---|---|
-| ![Phone cover](docs/screenshots/m1-cover.jpg) | ![Phone chooser](docs/screenshots/m2-choose.jpg) | ![Phone scope](docs/screenshots/m3-scope.jpg) | ![Phone info](docs/screenshots/m4-info.jpg) |
+| Cover | Before you look | Choose | Scope | Info |
+|---|---|---|---|---|
+| ![Phone cover](docs/screenshots/m1-cover.jpg) | ![Phone: the idea](docs/screenshots/m2a-concept.jpg) | ![Phone chooser](docs/screenshots/m2-choose.jpg) | ![Phone scope](docs/screenshots/m3-scope.jpg) | ![Phone info](docs/screenshots/m4-info.jpg) |
 
 ## Views
 
@@ -53,7 +54,7 @@ Tap the circle in the middle of the colour wheel (the eye you are looking throug
 
 - **Before you look:** a soft, slow chord pad and the sea.
 - **Inside the scope:** no music, only the environment, heard through each eye's ears. A shared soundscape (sea, distant voices, birds, ultrasound, low vibration) is filtered by that animal's hearing range: an owl hears the distant voices clearly, a snake hears only low rumbles and ground vibration, a bat hears ultrasound (pitched down so you can hear it), a honeybee feels the waggle-dance pulses, and a newborn hears the world muffled.
-- **AR mode** is silent, so the real world around you stays the soundtrack.
+- **Through the camera** is silent, so the real world around you stays the soundtrack.
 - All sound is synthesised in the browser; there are no recordings.
 
 ## Honesty about limits
@@ -66,11 +67,11 @@ Where every figure comes from, vision and hearing: [Sources page](https://yche13
 
 | | Desktop | Phone |
 |---|---|---|
-| Switch eyes | Drag the wheel or the ring, arrow keys, or a slow blink (eye-tracked) | Swipe the wheel or the ring, or a slow blink (eye-tracked) |
+| Switch eyes | Drag the wheel or the ring, arrow keys, or a slow blink (through your eyes) | Swipe the wheel or the ring, or a slow blink (through your eyes) |
 | Take a photo | Click the centre circle | Tap the centre circle |
 | Info / About | Info under the name; eye icon at the top right. Swipe up to close | Same |
-| Pupil lens, through your eyes (eye tracking), sound | Icons at the top right, next to About | Settings menu, as on/off switches; the eye panel folds small with its − button |
-| Through the camera (AR) | Not on desktop | Settings menu; Flip camera appears under it |
+| Pupil lens, Through your eyes, Sound | Icons at the top right, next to About | Settings menu, as on/off switches; the eye panel folds small with its − button |
+| Through the camera | Not on desktop | Settings menu; Flip camera sits under it |
 
 ## Accessibility and safety
 
