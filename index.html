@@ -1455,6 +1455,7 @@ const Cams={world:null,track:null};let worldFacing=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const stopStream=s=>{if(s)s.getTracks().forEach(t=>t.stop());};
 const live=s=>{const t=s&&s.getVideoTracks()[0];return !!t&&t.readyState==='live'&&!t.muted;};
+function reviveSound(){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}[300,1200,3000].forEach(t=>setTimeout(()=>Sound.unlock(),t));}
 function getCam(facing){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject(Object.assign(new Error('insecure'),{name:'Insecure'}));
  return navigator.mediaDevices.getUserMedia({audio:false,video:facing==='user'?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});}
@@ -1470,8 +1471,8 @@ function setSource(s){source=s;$('srcBtn').setAttribute('aria-pressed',s==='came
  if(s==='camera'){cFollow=true;}applyMode(cur);updateHint();}
 async function setWorld(s,facing){Cams.world=s;worldFacing=facing;worldVideo.srcObject=s;vidMat.uniforms.uM.value=facing==='user'?1:0;try{await worldVideo.play();}catch(e){}setSource('camera');}
 function stopAll(){new Set([Cams.world,Cams.track]).forEach(stopStream);Cams.world=Cams.track=null;worldVideo.srcObject=null;Eye.stop();}
-async function startEyes(){stopAll();const s=await getCam('user');Cams.track=s;$('srcBtn').hidden=false;setSource('meadow');Eye.start(s);}
-async function startAR(){stopAll();const rear=await getCam('environment');await setWorld(rear,'environment');$('srcBtn').hidden=false;
+async function startEyes(){stopAll();const s=await getCam('user');reviveSound();Cams.track=s;$('srcBtn').hidden=false;setSource('meadow');Eye.start(s);}
+async function startAR(){stopAll();const rear=await getCam('environment');await setWorld(rear,'environment');reviveSound();$('srcBtn').hidden=false;
  toast('Point your phone at something colourful. Drag to move the lens, and tap an animal below to switch.',6000);}
 async function flip(){stopAll();if(worldFacing==='environment')await setWorld(await getCam('user'),'user');else await startAR();}
 const run=fn=>()=>fn().catch(camError);
@@ -1567,7 +1568,7 @@ if(mobile)$('enterBtn').textContent='Tap the scope to start';
 
 /* ---------- sound (synthesized, starts on tap) ---------- */
 const Sound=(()=>{let ac=null,master=null,on=false,nodes=[],timer=null,mode='human',noise=null,bed=null,musG=null,musT=null,phase='music',timers=[],worldIn=null,earHP=null,earLP=null,vG=null,birdG=null,ultraG=null,rumG=null;
- function init(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);bed=ac.createGain();bed.gain.value=phase==='music'?1:0;worldIn=ac.createGain();earHP=ac.createBiquadFilter();earHP.type='highpass';earHP.frequency.value=20;earHP.Q.value=.6;earLP=ac.createBiquadFilter();earLP.type='lowpass';earLP.frequency.value=20000;earLP.Q.value=.6;worldIn.connect(earHP);earHP.connect(earLP);earLP.connect(master);const G=()=>{const g=ac.createGain();g.gain.value=0;g.connect(worldIn);return g;};vG=G();birdG=G();ultraG=G();rumG=G();bed.connect(worldIn);musG=ac.createGain();musG.gain.value=0;musG.connect(worldIn);
+ function init(){ac=new (window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{if(on&&ac.state!=='running')setTimeout(()=>{try{ac.resume();}catch(e){}},250);};master=ac.createGain();master.gain.value=0;master.connect(ac.destination);bed=ac.createGain();bed.gain.value=phase==='music'?1:0;worldIn=ac.createGain();earHP=ac.createBiquadFilter();earHP.type='highpass';earHP.frequency.value=20;earHP.Q.value=.6;earLP=ac.createBiquadFilter();earLP.type='lowpass';earLP.frequency.value=20000;earLP.Q.value=.6;worldIn.connect(earHP);earHP.connect(earLP);earLP.connect(master);const G=()=>{const g=ac.createGain();g.gain.value=0;g.connect(worldIn);return g;};vG=G();birdG=G();ultraG=G();rumG=G();bed.connect(worldIn);musG=ac.createGain();musG.gain.value=0;musG.connect(worldIn);
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const s=ac.createBufferSource();s.buffer=noise;s.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;const g=ac.createGain();g.gain.value=.07;
   const lfo=ac.createOscillator();lfo.frequency.value=.09;const lg=ac.createGain();lg.gain.value=.045;lfo.connect(lg);lg.connect(g.gain);s.connect(lp);lp.connect(g);g.connect(bed);s.start();lfo.start();buildPad();}
