@@ -453,6 +453,17 @@ body.overlook .aboutBtn{display:none!important}
 .shotv .sdis:hover{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
 .shotv .ssave:active,.shotv .sdis:active{transform:scale(.97)}
 .shotv button:focus-visible{border-radius:999px!important;outline-offset:3px!important}
+@media (max-width:760px){
+ .tmenu #aboutMenu{display:none!important}
+ .tmenu .ib[aria-pressed]{opacity:1!important}
+ .tmenu .ib[aria-pressed] .sl{display:none!important}
+ .tmenu .ib .tl{flex:1;text-align:left;white-space:nowrap}
+ .tmenu{min-width:220px!important}
+ .tmenu .ib[aria-pressed]::after{content:"";flex:none;width:40px;height:24px;border-radius:999px;margin-left:12px;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);
+  background:radial-gradient(circle 8px at 11px 50%,rgba(255,255,255,.75) 96%,transparent 100%),rgba(255,255,255,.1)}
+ .tmenu .ib[aria-pressed="true"]::after{border-color:rgba(255,255,255,.85);background:radial-gradient(circle 8px at 27px 50%,#141922 96%,transparent 100%),rgba(255,255,255,.88)}
+ .tmenu .ib[aria-pressed="false"] .tl,.tmenu .ib[aria-pressed="false"] svg{opacity:.6}
+}
 </style>
 </head>
 <body class="overlook">
