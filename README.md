@@ -55,16 +55,6 @@ Every view is a simulation, the closest we can imagine, not what these eyes or e
 
 Where every figure comes from, vision and hearing: [Sources page](https://yche1364-yj.github.io/eyescapes/sources.html) (also in [docs/sources.md](docs/sources.md))
 
-## Run it
-
-It is a single `index.html` (Three.js r128 and MediaPipe Face Landmarker from CDNs). Open it from any static host. The camera modes need HTTPS, so use GitHub Pages:
-
-1. Settings → Pages → Source: *Deploy from a branch*
-2. Branch: `main`, folder: `/ (root)` → Save
-3. Open `https://<your-username>.github.io/<repo-name>/`
-
-Video from the camera is processed on the device and never uploaded.
-
 ## Controls at a glance
 
 | | Desktop | Phone |
@@ -75,6 +65,8 @@ Video from the camera is processed on the device and never uploaded.
 | Lens, sound, eye tracking | Icons at the top right | Settings menu |
 
 ## Accessibility and safety
+
+Video from the camera is processed on the device and never uploaded.
 
 Some views show moving light patterns (migraine aura, bat). The piece respects the system "reduce motion" setting. Buttons, cards and the wheel work with the keyboard (arrow keys, Esc).
 
