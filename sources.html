@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sources · Eyescapes</title>
+<title>Sources</title>
 <meta name="description" content="Where every figure in Eyescapes comes from: vision and hearing sources for 15 animals and 15 human eye conditions.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -11,80 +11,83 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#1b2740;--soft:#4a5a78;--line:rgba(27,39,64,.12);--brass:#a8823f;--display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--hh:64px;--fh:52px}
+:root{--ink:#14213a;--soft:#3e4f6e;--display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--hh:64px;--fh:52px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--hh) + env(safe-area-inset-top,0px));scroll-snap-type:y proximity}
-.sec.tbl{scroll-snap-align:start}
-body{margin:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{color:var(--ink);font:400 15px/1.65 var(--body);background:#86a9da}
-body::before{content:"";position:fixed;inset:0;z-index:-1;transform:translateZ(0);pointer-events:none;
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:
   radial-gradient(ellipse 38% 16% at 14% 62%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
   radial-gradient(ellipse 30% 12% at 82% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),
   radial-gradient(ellipse 50% 40% at 60% 55%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
   linear-gradient(180deg,#5d86c4 0%,#86a9da 36%,#bcd3ec 60%,#e3ecf5 72%,#b4cadb 80%,#7d9fba 100%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.18))}
-a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(27,39,64,.3)}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(20,33,58,.3)}
 a:hover{border-color:var(--ink)}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
-.top,.foot{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;padding:0 24px;transform:translateZ(0)}
-.top{top:0;height:calc(var(--hh) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);justify-content:space-between;background:linear-gradient(180deg,rgba(84,124,188,.78),rgba(96,136,198,.62))}
-.foot{bottom:0;height:calc(var(--fh) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);gap:10px 24px;font-size:12.5px;color:#fff;text-shadow:0 1px 6px rgba(27,39,64,.25);background:linear-gradient(180deg,rgba(150,180,204,.62),rgba(125,159,186,.78));flex-wrap:wrap;justify-content:center}
+.top,.foot{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;padding:0 24px}
+.top{top:0;height:calc(var(--hh) + var(--st));padding-top:var(--st);justify-content:space-between;background:linear-gradient(180deg,rgba(84,124,188,.7),rgba(96,136,198,.45))}
+.foot{bottom:0;height:calc(var(--fh) + var(--sb));padding-bottom:var(--sb);gap:8px 24px;font-size:12.5px;color:#fff;text-shadow:0 1px 6px rgba(20,33,58,.25);background:linear-gradient(180deg,rgba(150,180,204,.45),rgba(125,159,186,.7));flex-wrap:wrap;justify-content:center}
 .foot a{color:#fff;border-color:rgba(255,255,255,.5)}
 .foot a:hover{border-color:#fff}
-.top .brand{font:italic 500 24px/1 var(--display);border:0;color:#fff;text-shadow:0 1px 10px rgba(27,39,64,.25)}
-.top .back{font-size:14px;color:#fff;border:0;letter-spacing:.04em;text-shadow:0 1px 10px rgba(27,39,64,.3)}
+.top .brand{font:italic 500 24px/1 var(--display);border:0;color:#fff;text-shadow:0 1px 10px rgba(20,33,58,.25)}
+.top .brand span{opacity:.75}
+.top .back{font-size:14px;color:#fff;border:0;letter-spacing:.04em;text-shadow:0 1px 10px rgba(20,33,58,.3)}
 .top .back:hover{opacity:.8}
 .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:10px}
 .dot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:transparent;transition:background .3s,transform .3s}
 .dot.on{background:#fff;transform:scale(1.25)}
-main{display:block;padding-top:calc(var(--hh) + env(safe-area-inset-top,0px));padding-bottom:calc(var(--fh) + env(safe-area-inset-bottom,0px))}
-.sec{max-width:920px;margin:0 auto;padding:56px 24px;min-height:calc(100vh - var(--hh) - var(--fh));min-height:calc(100svh - var(--hh) - var(--fh));display:flex;flex-direction:column;justify-content:center}
-.sec>*{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.sec.in>*{opacity:1;transform:none}
-.sec.in>*:nth-child(2){transition-delay:.08s}.sec.in>*:nth-child(3){transition-delay:.16s}.sec.in>*:nth-child(4){transition-delay:.24s}.sec.in>*:nth-child(n+5){transition-delay:.3s}
-.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 12px;text-shadow:0 1px 8px rgba(27,39,64,.25)}
-h1{margin:0 0 20px;font:italic 500 clamp(38px,6vw,62px)/1.08 var(--display);color:#fff;text-shadow:0 2px 20px rgba(27,39,64,.25)}
-h2{margin:0 0 18px;font:italic 500 clamp(28px,4vw,40px)/1.15 var(--display);color:#fff;text-shadow:0 2px 16px rgba(27,39,64,.25)}
-.lead{font:italic 500 clamp(22px,2.6vw,30px)/1.45 var(--display);color:#fff;text-shadow:0 2px 16px rgba(27,39,64,.28);margin:0 0 40px}
-.checked{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.88);margin:0;text-shadow:0 1px 8px rgba(27,39,64,.25)}
-.sec>p:not(.eyebrow):not(.lead):not(.checked),.sec>ul{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:16px 20px;margin:0 0 12px}
-.sec>ul{padding-left:38px}
+/* one section per screen; the track slides between them */
+main{position:fixed;inset:0;overflow:hidden}
+.track{height:100%;transition:transform .85s cubic-bezier(.65,0,.25,1);will-change:transform}
+.sec{height:100%;overflow:hidden;padding:calc(var(--hh) + var(--st) + 28px) 24px calc(var(--fh) + var(--sb) + 24px)}
+.inner{max-width:920px;height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.inner>.scroll{overflow-y:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.inner>*{flex:none;opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sec.in .inner>*{opacity:1;transform:none}
+.sec.in .inner>*:nth-child(2){transition-delay:.12s}.sec.in .inner>*:nth-child(3){transition-delay:.22s}.sec.in .inner>*:nth-child(n+4){transition-delay:.3s}
+.sec.tbl .inner{justify-content:flex-start}
+.sec.tbl .tablewrap{flex:0 1 auto}
+h2{margin:0 0 18px;font:italic 500 clamp(28px,4vw,40px)/1.15 var(--display);color:#fff;text-shadow:0 2px 16px rgba(20,33,58,.25)}
+.lead{font:italic 500 clamp(22px,2.6vw,30px)/1.45 var(--display);color:#fff;text-shadow:0 2px 16px rgba(20,33,58,.28);margin:0 0 40px}
+.checked{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.9);margin:0;text-shadow:0 1px 8px rgba(20,33,58,.25)}
+/* lens glass: clear, a highlight across the top, a soft rim */
+.glass,.tablewrap{border-radius:18px;border:1px solid rgba(255,255,255,.55);
+ background:radial-gradient(120% 70% at 20% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 60%),linear-gradient(170deg,rgba(255,255,255,.26),rgba(255,255,255,.1) 55%,rgba(255,255,255,.2));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -18px 40px rgba(255,255,255,.1),0 14px 40px rgba(20,33,58,.12)}
+.glass{padding:16px 22px;margin:0 0 12px}
+ul.glass{padding-left:40px}
 p,li{color:var(--ink)}
+li+li{margin-top:6px}
 strong{font-weight:600}
-.tablewrap{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.76)}
-table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;min-width:620px}
-th{text-align:left;font:600 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:14px 16px;border-bottom:1px solid var(--line)}
-td{padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+.tablewrap{overflow-y:auto;overflow-x:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}
+th{position:sticky;top:0;z-index:1;text-align:left;font:600 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.6);background:rgba(214,228,245,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+td{padding:12px 16px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.45);overflow-wrap:anywhere}
 tr:last-child td{border-bottom:0}
-td:has(>strong){white-space:normal;min-width:130px;max-width:210px}
+td:has(>strong){min-width:130px;max-width:210px}
 #s4 td:first-child{white-space:nowrap}
-td a{word-break:break-word}
-
-/* table sections: the white card stays put, only the rows scroll; header row stays visible */
-.sec.tbl{height:calc(100vh - var(--hh) - var(--fh));height:calc(100svh - var(--hh) - var(--fh));min-height:0;padding-top:32px;padding-bottom:28px;justify-content:flex-start}
-.sec.tbl>h2{flex:none}
-.sec.tbl>p{flex:none}
-.sec.tbl>.tablewrap{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch}
-.sec.tbl thead th{position:sticky;top:0;z-index:1;background:rgba(236,242,250,.97)}
-.tablewrap::-webkit-scrollbar{width:8px;height:8px}.tablewrap::-webkit-scrollbar-thumb{background:rgba(27,39,64,.18);border-radius:8px}.tablewrap::-webkit-scrollbar-track{background:transparent}
-@media (max-width:640px){:root{--hh:56px;--fh:64px}.sec{padding:36px 16px}td:has(>strong){min-width:110px}table{font-size:13px}.dots{right:8px}.foot{font-size:11.5px;padding:6px 12px}}
-@media (prefers-reduced-motion:reduce){.sec>*{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.tablewrap::-webkit-scrollbar,.scroll::-webkit-scrollbar{width:8px}.tablewrap::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb{background:rgba(20,33,58,.18);border-radius:8px}.tablewrap::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track{background:transparent}
+@media (max-width:640px){:root{--hh:56px;--fh:64px}.sec{padding-left:14px;padding-right:14px;padding-top:calc(var(--hh) + var(--st) + 14px)}.dots{right:6px}.foot{font-size:11.5px;padding:6px 12px}
+ .top .brand{font-size:21px}
+ table{font-size:12.5px;table-layout:fixed}th{padding:12px 8px;font-size:9.5px;letter-spacing:.1em}td{padding:10px 8px}
+ th:nth-child(1){width:27%}th:nth-child(2){width:31%}td:has(>strong){min-width:0;max-width:none}#s4 td:first-child{white-space:normal}
+ .glass{padding:14px 16px}ul.glass{padding-left:32px}.inner{padding-right:10px}}
+@media (prefers-reduced-motion:reduce){.inner>*{opacity:1;transform:none;transition:none}.track{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Sources</a><a class="back" href="./">← Back</a></header>
+<header class="top"><a class="brand" href="./">Eyescapes <span>·</span> Sources</a><a class="back" href="./">← Back</a></header>
 <nav class="dots" aria-label="Sections"><a href="#s0" class="dot" aria-label="Intro" title="Intro"></a><a href="#s1" class="dot" aria-label="How the figures are written" title="How the figures are written"></a><a href="#s2" class="dot" aria-label="Human eyes" title="Human eyes"></a><a href="#s3" class="dot" aria-label="Animals" title="Animals"></a><a href="#s4" class="dot" aria-label="Hearing (sound design)" title="Hearing (sound design)"></a><a href="#s5" class="dot" aria-label="Across all views" title="Across all views"></a><a href="#s6" class="dot" aria-label="What we could not confirm" title="What we could not confirm"></a></nav>
-<main id="main">
-<section class="sec" id="s0" aria-label="Sources"><p class="lead">Every view in Eyescapes is a simulation, not a record of what an animal or a person sees. Real perception differs between individuals, and many figures change with light level, age and measuring method. This page lists where each figure on the cards comes from. Where no reliable measurement was found, the card says so, or the spectrum bar shows a range without peak ticks.</p>
-<p class="checked">Checked December 2026.</p></section>
-<section class="sec" id="s1" aria-label="How the figures are written"><h2>How the figures are written</h2><ul>
+<main id="main"><div class="track" id="track">
+<section class="sec" id="s0" aria-label="Sources"><div class="inner"><p class="lead">Every view in Eyescapes is a simulation, not a record of what an animal or a person sees. Real perception differs between individuals, and many figures change with light level, age and measuring method. This page lists where each figure on the cards comes from. Where no reliable measurement was found, the card says so, or the spectrum bar shows a range without peak ticks.</p>
+<p class="checked">Checked December 2026.</p></div></section>
+<section class="sec" id="s1" aria-label="How the figures are written"><div class="inner"><h2>How the figures are written</h2><ul class="glass scroll">
 <li><strong>Acuity</strong> is given as a Snellen fraction for readability. Animal studies measure cycles per degree (c/deg); we convert with 30 c/deg ≈ 20/20, so 15 c/deg ≈ 20/40. Converted values are approximate.</li>
 <li><strong>Motion</strong> is the critical flicker fusion frequency (CFF): the fastest flicker still seen as flicker. CFF rises with brightness, so one number is only a rough guide.</li>
 <li><strong>Spectrum bar ticks</strong> are the measured peak sensitivities (λmax) of cone pigments or photoreceptors. Species without a reliable measurement show no ticks.</li>
 <li><strong>Field of view</strong> is the horizontal extent with the eyes still.</li>
-</ul></section>
-<section class="sec tbl" id="s2" aria-label="Human eyes"><h2>Human eyes</h2><div class="tablewrap"><table>
+</ul></div></section>
+<section class="sec tbl" id="s2" aria-label="Human eyes"><div class="inner"><h2>Human eyes</h2><div class="tablewrap scroll"><table>
 <thead><tr><th>View</th><th>Figure on the card</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td rowspan="3"><strong>Human (baseline)</strong></td><td>Field of view ~200°</td><td>The binocular visual field covers more than 180° along the horizontal; each eye reaches about 90–107° temporally. Strasburger &amp; Pöppel, <em>Visual Field</em> (Encyclopedia of Neuroscience); <a href="https://en.wikipedia.org/wiki/Visual_field" target="_blank" rel="noopener">Wikipedia: Visual field</a></td></tr>
@@ -101,8 +104,8 @@ td a{word-break:break-word}
 <tr><td><strong>Hemianopia</strong></td><td>Same half of the field lost in both eyes after stroke (homonymous hemianopia)</td><td>Neuro-ophthalmology textbooks; stroke patient information</td></tr>
 <tr><td><strong>Newborn</strong></td><td>Acuity ~20/400; sees best at 20–30 cm</td><td><a href="https://open.lib.umn.edu/sensationandperception/chapter/infant-acuity/" target="_blank" rel="noopener">Infant acuity, <em>Sensation and Perception</em>, Univ. of Minnesota</a>; American Academy of Pediatrics, <a href="https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-Vision-Development.aspx" target="_blank" rel="noopener">HealthyChildren.org</a></td></tr>
 </tbody>
-</table></div></section>
-<section class="sec tbl" id="s3" aria-label="Animals"><h2>Animals</h2><div class="tablewrap"><table>
+</table></div></div></section>
+<section class="sec tbl" id="s3" aria-label="Animals"><div class="inner"><h2>Animals</h2><div class="tablewrap scroll"><table>
 <thead><tr><th>View</th><th>Figure on the card</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td rowspan="2"><strong>Cat</strong></td><td>Field ~200°; acuity 20/100–20/200; flicker ~70–80 Hz</td><td>P. E. Miller, veterinary ophthalmology lectures (VIN); Miller &amp; Murphy (1995)</td></tr>
@@ -139,9 +142,9 @@ td a{word-break:break-word}
 <tr><td rowspan="2"><strong>Robin</strong></td><td>Magnetic sense via cryptochrome 4 is a hypothesis</td><td>Xu et al. (2021), <em>Nature</em> 594:535–540</td></tr>
 <tr><td>Peaks 362 / 449 / 504 / 563 nm</td><td>Typical songbird values, measured in the European starling: Hart, Partridge &amp; Cuthill (1998), <em>J Exp Biol</em> 201:1433–1446</td></tr>
 </tbody>
-</table></div></section>
-<section class="sec tbl" id="s4" aria-label="Hearing (sound design)"><h2>Hearing (sound design)</h2><p>Inside the scope, every view hears the same seaside through that animal's hearing range. Ultrasound is pitched down so a person can hear it; this is a translation, like the colours chosen for ultraviolet.</p>
-<div class="tablewrap"><table>
+</table></div></div></section>
+<section class="sec tbl" id="s4" aria-label="Hearing (sound design)"><div class="inner"><h2>Hearing (sound design)</h2><p class="glass">Inside the scope, every view hears the same seaside through that animal's hearing range. Ultrasound is pitched down so a person can hear it; this is a translation, like the colours chosen for ultraviolet.</p>
+<div class="tablewrap scroll"><table>
 <thead>
 <tr>
 <th>Who</th>
@@ -226,22 +229,54 @@ td a{word-break:break-word}
 <td>Patek &amp; Caldwell (2006), <em>Marine and Freshwater Behaviour and Physiology</em> 39:99–111</td>
 </tr>
 </tbody>
-</table></div></section>
-<section class="sec" id="s5" aria-label="Across all views"><h2>Across all views</h2><ul>
+</table></div></div></section>
+<section class="sec" id="s5" aria-label="Across all views"><div class="inner"><h2>Across all views</h2><ul class="glass scroll">
 <li><strong>Flicker fusion across 237 species:</strong> Haarlem &amp; Healy (2026), <em>Nature Ecology &amp; Evolution</em>; <a href="https://www.tcd.ie/news_events/articles/2026/some-animals-see-the-world-more-quickly-than-others/" target="_blank" rel="noopener">Trinity College Dublin news</a>. Earlier dataset: Healy et al. (2013), <em>Animal Behaviour</em> 86:685–696.</li>
 <li><strong>Visual acuity across about 600 species:</strong> Caves, Brandley &amp; Johnsen (2018), <em>Trends in Ecology &amp; Evolution</em> 33:358–372.</li>
 <li><strong>Pupil shapes and the lens design:</strong> Banks et al. (2015), <em>Science Advances</em>.</li>
 <li><strong>Animal colour</strong> for the cat, dog, horse and goat views borrows a human colour-blindness filter (Machado et al. 2009) as an approximation.</li>
 <li><strong>Fields of view</strong> above 180° are squeezed into a flat screen; the stretching at the edges is not part of the animal's vision.</li>
-</ul></section>
-<section class="sec" id="s6" aria-label="What we could not confirm"><h2>What we could not confirm</h2><p>Some parts have no firm measurement yet, so we leave them as gaps instead of guessing: how fast horses and goats see flicker; the exact colour peaks of seven animals; and what a robin's magnetic sense might look like.</p></section>
-</main>
-<footer class="foot"><span>© 2026 Ying-Ju Chen · Built with Claude (Anthropic)</span><a href="https://chenyingju.com" target="_blank" rel="noopener">Portfolio ↗</a><a href="https://github.com/yche1364-YJ/eyescapes" target="_blank" rel="noopener">Code on GitHub ↗</a></footer>
+</ul></div></section>
+<section class="sec" id="s6" aria-label="What we could not confirm"><div class="inner"><h2>What we could not confirm</h2><p class="glass">Some parts have no firm measurement yet, so we leave them as gaps instead of guessing: how fast horses and goats see flicker; the exact colour peaks of seven animals; and what a robin's magnetic sense might look like.</p></div></section>
+</div></main>
+<footer class="foot"><span>© 2026 Ying-Ju Chen · Built with Claude (Anthropic)</span><a href="https://github.com/yche1364-YJ/eyescapes" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="https://chenyingju.com" target="_blank" rel="noopener">Portfolio ↗</a></footer>
 <script>
-const secs=[...document.querySelectorAll('.sec')],dots=[...document.querySelectorAll('.dot')],main=document.getElementById('main');
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const i=secs.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i));}});},{threshold:0,rootMargin:'0px 0px -15% 0px'});
-secs.forEach(s=>io.observe(s));
-dots.forEach((d,i)=>d.addEventListener('click',e=>{e.preventDefault();secs[i].scrollIntoView({behavior:'smooth'});}));
+(()=>{
+const track=document.getElementById('track'),secs=[...document.querySelectorAll('.sec')],dots=[...document.querySelectorAll('.dot')];
+let cur=0,busy=false,needFresh=false,lastWheel=0,lastAbs=0,acc=0;
+function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur&&secs[i].classList.contains('in'))return;
+ cur=i;busy=true;needFresh=true;track.style.transform='translate3d(0,'+(-i*100)+'%,0)';
+ secs[i].classList.add('in');dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+ history.replaceState(null,'',i?'#s'+i:location.pathname);
+ setTimeout(()=>{busy=false;},900);}
+function scroller(t){const sc=t&&t.closest&&t.closest('.scroll');return sc&&sc.scrollHeight>sc.clientHeight+2?sc:null;}
+function room(sc,dir){if(!sc)return false;return dir>0?sc.scrollTop+sc.clientHeight<sc.scrollHeight-2:sc.scrollTop>1;}
+// the scroller of the current section, wherever the pointer is
+function secScroller(t){return scroller(t)||(()=>{const all=[...secs[cur].querySelectorAll('.scroll')].filter(x=>x.scrollHeight>x.clientHeight+2);return all.length===1?all[0]:null;})();}
+addEventListener('wheel',e=>{
+ const now=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:0,ad=Math.abs(d),dir=Math.sign(d);
+ const fresh=now-lastWheel>220||ad>lastAbs*1.6+4;lastWheel=now;lastAbs=ad;if(!dir)return;
+ const sc=busy?null:secScroller(e.target);
+ if(sc&&room(sc,dir)&&!(needFresh&&!fresh&&!sc._mine)){if(!scroller(e.target)){e.preventDefault();sc.scrollTop+=d;}acc=0;needFresh=true;sc._mine=true;return;}
+ e.preventDefault();
+ if(busy||(needFresh&&!fresh))return;needFresh=false;secs.forEach(x=>x.querySelectorAll('.scroll').forEach(y=>y._mine=false));
+ acc=fresh?ad:acc+ad;
+ if(acc>18){acc=0;go(cur+dir);}
+},{passive:false});
+// touch
+let ty=0,tsc=null,tdir=0,startRoom=false;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tsc=scroller(e.target);startRoom=null;},{passive:true});
+addEventListener('touchmove',e=>{const dy=ty-e.touches[0].clientY,dir=Math.sign(dy);
+ if(startRoom===null&&dir)startRoom=room(tsc,dir);
+ if(!startRoom)e.preventDefault();},{passive:false});
+addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY;if(Math.abs(dy)<40||startRoom||busy)return;go(cur+Math.sign(dy));},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)){const sc=secScroller(document.activeElement);if(sc&&room(sc,1)&&e.key==='ArrowDown')return;e.preventDefault();go(cur+1);}
+ else if(['ArrowUp','PageUp'].includes(e.key)){const sc=secScroller(document.activeElement);if(sc&&room(sc,-1)&&e.key==='ArrowUp')return;e.preventDefault();go(cur-1);}
+ else if(e.key==='Home'){go(0);}else if(e.key==='End'){go(secs.length-1);}});
+dots.forEach((d,i)=>d.addEventListener('click',e=>{e.preventDefault();go(i);}));
+const h=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]||0);
+track.style.transition='none';go(h);track.offsetHeight;track.style.transition='';busy=false;
+})();
 </script>
 </body>
 </html>
